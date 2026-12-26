@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Where we work | Lapwing Roofing (concept)</title>
+    <meta
+      name="description"
+      content="The towns a sample roofing company covers, with driving distance and the roofs common there."
+    />
+  </head>
+  <body data-at="areas" class="dark-top">
+    <!-- top -->
+    <main id="main">
+      <section class="areas dark">
+        <div class="areas-words">
+          <h1 class="big">Within 25 miles of the yard</h1>
+          <form class="areas-find" role="search">
+            <label for="town">Your town</label
+            ><input id="town" list="towns" autocomplete="off" placeholder="Start typing" /><datalist
+              id="towns"
+            ></datalist>
+          </form>
+          <div class="areas-out" aria-live="polite">
+            <h2 class="mid"></h2>
+            <p></p>
+            <a class="line-link" href="../book/">Book a roof check there</a>
+          </div>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <div class="map-towns"></div>
+        </div>
+      </section>
+      <section class="wrap block two">
+        <h2 class="mid">Why we stop at 25 miles</h2>
+        <div class="stack">
+          <p>
+            A roofer who drives two hours to your house will not drive back for one lifted slate. We
+            want to be close enough to come back.
+          </p>
+          <p class="note">
+            Alder County and its towns are invented. On a real site each town gets its own page,
+            with jobs done there, because that is how people search: the town, then the word roofer.
+          </p>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

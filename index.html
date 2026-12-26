@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <!-- head -->
+    <title>Lapwing Roofing | New roofs, repairs and storm damage (concept)</title>
+    <meta
+      name="description"
+      content="A concept website for a roofing company: see how a roof is built, where leaks start, and what a new one costs."
+    />
+    <script>
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("seen");
+      } catch {}
+    </script>
+  </head>
+  <body data-hero>
+    <div class="opening" aria-hidden="true">
+      <canvas></canvas>
+      <svg class="opening-mark" viewBox="0 0 40 30"><path d="M20 1 39 29H1Z" /></svg>
+    </div>
+    <!-- top -->
+    <main id="main">
+      <section class="stage" id="stage" aria-label="The house">
+        <div class="stage-in">
+          <div class="sky"></div>
+          <div class="sky sky-storm"></div>
+          <h1 class="stage-title">Every piece laps <br />the one below.</h1>
+          <canvas
+            id="house"
+            role="img"
+            aria-label="A white New England house with a slate roof, a brick chimney and copper gutters, among autumn trees"
+          ></canvas>
+          <div class="stage-panel">
+            <p class="lead">
+              That is the whole secret of a dry house. We build slate, metal, cedar and shingle
+              roofs across Alder County, and we repair the ones that forgot it.
+            </p>
+            <p class="stage-acts">
+              <a class="slate-button" href="./book/"><span>Book a roof check</span></a>
+              <a class="line-link" href="tel:+18605550142">(860) 555-0142</a>
+            </p>
+            <p class="note">Concept website for a company that does not exist.</p>
+          </div>
+          <div class="stage-rain dark">
+            <h2 class="mid">Then it rains sideways for three days.</h2>
+          </div>
+          <div class="stage-spots dark" inert>
+            <h2 class="mid">Leaks start where the roof is interrupted.</h2>
+            <p>Four places cause most of the trouble. Open one.</p>
+            <button class="line-link stage-skip" type="button">Skip to how a roof is built</button>
+          </div>
+          <div class="rings">
+            <button class="spot" type="button" data-spot="chimney" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M31 5C15 4 5 16 6 31s13 25 27 23 23-14 21-27S44 6 27 7"
+                /></svg
+              ><span>Chimney</span>
+            </button>
+            <button class="spot" type="button" data-spot="valley" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M28 6C13 7 4 19 7 34s16 22 29 19 20-17 17-30S41 4 25 8"
+                /></svg
+              ><span>Valley</span>
+            </button>
+            <button class="spot" type="button" data-spot="pipe" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M33 5C17 3 5 14 5 30s12 26 28 24 22-13 21-27S45 7 29 7"
+                /></svg
+              ><span>Vent pipe</span>
+            </button>
+            <button class="spot" type="button" data-spot="eave" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M29 5C14 5 5 17 6 32s15 24 28 21 21-15 19-28S43 5 26 7"
+                /></svg
+              ><span>Eave</span>
+            </button>
+          </div>
+          <div class="close dark" inert>
+            <img class="flat-bad" alt="" />
+            <span class="close-line" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="0" />
+            <p class="close-tag left" aria-hidden="true">How we leave it</p>
+            <p class="close-tag right" aria-hidden="true">How we find it</p>
+            <div class="close-card">
+              <h3 class="mid" tabindex="-1"></h3>
+              <dl>
+                <div>
+                  <dt>How we find it</dt>
+                  <dd class="close-bad"></dd>
+                </div>
+                <div>
+                  <dt>How we leave it</dt>
+                  <dd class="close-good"></dd>
+                </div>
+              </dl>
+              <p class="close-acts">
+                <button
+                  class="slate-button light small close-next"
+                  type="button"
+                  data-spot="valley"
+                >
+                  <span></span>
+                </button>
+                <button class="line-link close-back" type="button">Back to the house</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="build lap" id="build" aria-labelledby="build-title">
+        <div class="build-in">
+          <div class="build-words">
+            <h2 class="mid" id="build-title">What goes on before the part you see</h2>
+            <ol class="build-steps"></ol>
+          </div>
+          <canvas
+            class="build-film"
+            role="img"
+            aria-label="A piece of roof being built, from bare rafters to finished slate"
+          ></canvas>
+          <input
+            class="sr build-range"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Move through the build"
+          />
+        </div>
+      </section>
+
+      <section class="roofs lap dark" id="roofs" aria-labelledby="roofs-title">
+        <div class="roofs-in">
+          <canvas role="img" aria-label="The same house with the roof you choose"></canvas>
+          <div class="roofs-words">
+            <h2 class="sub" id="roofs-title">Lay a different roof on it</h2>
+            <div class="roofs-names" role="radiogroup" aria-labelledby="roofs-title"></div>
+          </div>
+          <div class="roofs-card" aria-live="polite">
+            <p class="roofs-line"></p>
+            <dl>
+              <div>
+                <dt>Lasts</dt>
+                <dd class="roofs-years"></dd>
+              </div>
+              <div>
+                <dt>US price per sq ft</dt>
+                <dd class="roofs-price num"></dd>
+              </div>
+              <div>
+                <dt>Weight</dt>
+                <dd class="roofs-weight"></dd>
+              </div>
+            </dl>
+            <p>
+              <a class="line-link roofs-link" href="./cost/">See what it costs on your house</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="before lap wrap" aria-labelledby="before-title">
+        <div class="before-words">
+          <h2 class="mid" id="before-title">Pull the old roof off</h2>
+          <p>
+            A sample job: cedar over worn-out shingle, with new copper in both valleys. A real
+            client's photos go here.
+          </p>
+          <a class="line-link" href="./work/">See five sample jobs</a>
+        </div>
+        <div class="compare" data-compare data-start="38">
+          <img
+            src="./work/mill-0.webp"
+            alt="The house after: a new cedar roof with copper valleys"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="compare-old"
+            src="./work/mill-1.webp"
+            alt="The same house before: curled shingles with pieces missing"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="answer lap" aria-labelledby="answer-title">
+        <div class="wrap answer-in">
+          <div class="answer-words">
+            <h2 class="mid" id="answer-title">A missed call still gets an answer in seconds</h2>
+            <p class="lead">
+              Roofers are on roofs, so calls get missed. Ours get a text back in seconds, and a
+              person after that.
+            </p>
+            <chalk-line></chalk-line>
+            <ol class="answer-list">
+              <li>
+                <h3>You tell us what you see</h3>
+                <p>Three short questions. No account, no long form.</p>
+              </li>
+              <li>
+                <h3>We climb up and take photos</h3>
+                <p>Every problem gets a picture, including the ones that can wait.</p>
+              </li>
+              <li>
+                <h3>You get one page</h3>
+                <p>What it needs, what it costs, and what happens if you leave it.</p>
+              </li>
+            </ol>
+            <p class="answer-acts">
+              <a class="slate-button" href="./book/"><span>Book a roof check</span></a
+              ><a class="line-link" href="./desk/">See what our office sees</a>
+            </p>
+          </div>
+          <figure class="phone" aria-labelledby="phone-cap">
+            <div class="phone-in">
+              <p class="phone-top">Lapwing Roofing</p>
+              <p class="phone-mid">Missed call, 7:42 am</p>
+              <p class="bubble us">
+                Sorry we missed you, we were on a roof. Is it leaking now, or can it wait for a call
+                back this afternoon? Reply LEAK or CALL.
+              </p>
+              <p class="bubble them">LEAK</p>
+              <p class="bubble us">
+                On our way to call you. Put a bucket under it and stay off the roof, please.
+              </p>
+            </div>
+            <figcaption id="phone-cap" class="note">
+              A simulation. This concept site sends no messages.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

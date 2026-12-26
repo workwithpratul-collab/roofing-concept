@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Book a roof check | Lapwing Roofing (concept)</title>
+    <meta
+      name="description"
+      content="Three short questions, then pick a day. A roofer comes and sends you photos."
+    />
+  </head>
+  <body data-at="book">
+    <!-- top -->
+    <main id="main">
+      <section class="book">
+        <div class="book-main">
+          <h1 class="mid">Book a roof check</h1>
+          <chalk-line></chalk-line>
+          <form novalidate>
+            <fieldset class="step" data-step="1">
+              <legend class="sub" tabindex="-1">What is going on up there?</legend>
+              <div class="picks book-needs"></div>
+            </fieldset>
+            <fieldset class="step" data-step="2" hidden>
+              <legend class="sub" tabindex="-1">Where is it, and who are you?</legend>
+              <div class="field">
+                <label for="b-town">Street and town</label
+                ><input id="b-town" name="town" autocomplete="street-address" />
+                <p class="oops" id="e-town"></p>
+              </div>
+              <div class="field">
+                <label for="b-name">Your name</label
+                ><input id="b-name" name="name" autocomplete="name" />
+                <p class="oops" id="e-name"></p>
+              </div>
+              <div class="field">
+                <label for="b-phone">Mobile number</label
+                ><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+                <p class="oops" id="e-phone"></p>
+              </div>
+              <div class="book-acts">
+                <button class="slate-button" type="submit"><span>Choose a day</span></button
+                ><button class="line-link" type="button" data-back>Back</button>
+              </div>
+              <p class="note">
+                This is a concept site. What you type stays in this browser and goes nowhere.
+              </p>
+            </fieldset>
+            <fieldset class="step" data-step="3" hidden>
+              <legend class="sub" tabindex="-1">When suits you?</legend>
+              <div class="days-grid"></div>
+              <div class="book-acts">
+                <button class="line-link" type="button" data-back>Back</button>
+              </div>
+            </fieldset>
+          </form>
+          <div class="booked" hidden>
+            <h2 class="mid" tabindex="-1">See you <span class="booked-when"></span></h2>
+            <p>
+              We need about 40 minutes and you do not have to be home. You will get photos the same
+              day.
+            </p>
+            <p class="answer-acts">
+              <a class="slate-button" href="../desk/"
+                ><span>See it arrive on the lead board</span></a
+              ><button class="line-link" type="button" data-again>Book another</button>
+            </p>
+          </div>
+        </div>
+        <aside class="book-side">
+          <figure class="phone">
+            <div class="phone-in">
+              <p class="phone-top">Lapwing Roofing</p>
+              <div class="phone-chat" aria-live="polite">
+                <p class="phone-mid">Your texts will show here</p>
+              </div>
+            </div>
+            <figcaption class="note">A simulation. No text is sent.</figcaption>
+          </figure>
+          <p class="book-call">Leaking now? <a href="tel:+18605550142">(860) 555-0142</a></p>
+        </aside>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

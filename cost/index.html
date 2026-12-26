@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>What a roof costs | Lapwing Roofing (concept)</title>
+    <meta
+      name="description"
+      content="Set the size and slope of your roof and see an honest price range."
+    />
+  </head>
+  <body data-at="cost">
+    <!-- top -->
+    <main id="main">
+      <section class="cost">
+        <div class="cost-draw">
+          <h1 class="big">What a roof costs</h1>
+          <p class="lead">
+            Drag the peak until it looks like your house. A steeper roof is a bigger roof.
+          </p>
+          <div class="gable">
+            <svg viewBox="0 0 800 520" aria-hidden="true">
+              <path class="g-house" d="" />
+              <path class="g-door" d="M372 520v-104h56v104M150 398h74v66h-74zM576 398h74v66h-74z" />
+              <path class="g-roof" d="" />
+              <g class="g-course"></g>
+              <path class="g-chalk" d="" />
+              <text class="g-run" x="400" y="396" text-anchor="middle">12</text>
+              <text class="g-rise"></text>
+            </svg>
+            <button
+              class="gable-peak"
+              type="button"
+              role="slider"
+              aria-label="Roof slope"
+              aria-valuemin="2"
+              aria-valuemax="16"
+              aria-valuenow="8"
+            ></button>
+          </div>
+        </div>
+        <form class="cost-form" aria-label="Your roof">
+          <output class="cost-out" aria-live="polite"
+            ><span class="cost-range num"></span><span class="cost-area"></span
+          ></output>
+          <fieldset>
+            <legend class="legend">Roof</legend>
+            <div class="picks cost-mats"></div>
+          </fieldset>
+          <label class="slide"
+            ><span>Ground floor size <output class="num" data-for="footprint"></output></span
+            ><input name="footprint" type="range" min="600" max="4000" step="50" value="1500"
+          /></label>
+          <fieldset>
+            <legend class="legend">Floors</legend>
+            <div class="picks three">
+              <label><input type="radio" name="storeys" value="1" /><span>One</span></label
+              ><label><input type="radio" name="storeys" value="2" checked /><span>Two</span></label
+              ><label><input type="radio" name="storeys" value="3" /><span>Three</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="legend">Old roofs to take off</legend>
+            <div class="picks three">
+              <label><input type="radio" name="layers" value="1" checked /><span>One</span></label
+              ><label><input type="radio" name="layers" value="2" /><span>Two</span></label
+              ><label><input type="radio" name="layers" value="3" /><span>Three</span></label>
+            </div>
+          </fieldset>
+          <a class="slate-button" href="../book/#new"><span>Get the exact number</span></a>
+          <p class="note">
+            A rough range, not a quote. Chimneys, valleys, rot and local wages change it.
+          </p>
+        </form>
+      </section>
+      <section class="lap wrap block two">
+        <h2 class="mid">Why two quotes for the same roof can be $9,000 apart</h2>
+        <ul class="rows">
+          <li>
+            <h3>Old roof left on</h3>
+            <p>
+              Laying over the old one saves a day and hides every soft board. We always take it off.
+            </p>
+          </li>
+          <li>
+            <h3>Metal reused</h3>
+            <p>
+              Old flashing around a chimney rarely survives a second roof. New metal should be a
+              line on the quote.
+            </p>
+          </li>
+          <li>
+            <h3>Ice barrier missing</h3>
+            <p>It is invisible once the roof is on. Ask for a photo of it.</p>
+          </li>
+          <li>
+            <h3>"Allowance" for wood</h3>
+            <p>Ask how many boards are included and what one more costs.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="lap wrap block">
+        <p class="source">
+          The calculator multiplies your roof's sloping area by typical 2026 installed prices from
+          <a href="https://modernize.com/roof/shingles/cost">Modernize</a>,
+          <a href="https://www.fixr.com/costs/slate-roof-installation">Fixr</a> and
+          <a href="https://www.remodelai.io/guides/roof-replacement-cost">RemodelAI</a>, then adds a
+          little for steep and tall houses. A real client's price list replaces it.
+        </p>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

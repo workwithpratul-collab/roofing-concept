@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>The lead board | Lapwing Roofing (concept)</title>
+    <meta
+      name="description"
+      content="Every roof the office is working on, and what happens next without anyone remembering."
+    />
+  </head>
+  <body data-at="desk">
+    <!-- top -->
+    <main id="main">
+      <section class="desk">
+        <div class="desk-top">
+          <div>
+            <h1 class="mid">Lead board</h1>
+            <p class="desk-sum"></p>
+          </div>
+          <div class="desk-acts">
+            <button class="slate-button" type="button" id="ring">
+              <span>Let a call go unanswered</span></button
+            ><button class="line-link" type="button" id="reset">Start over</button>
+          </div>
+        </div>
+        <p class="note desk-note">
+          A working demo with sample leads. Everything stays in this browser: no calls, no texts, no
+          account.
+        </p>
+        <div class="board" role="list" aria-label="Leads by stage"></div>
+      </section>
+      <div class="ringing" hidden role="status">
+        <p class="ringing-who">Unknown number</p>
+        <p class="ringing-what">Ringing</p>
+      </div>
+      <dialog class="lead" aria-labelledby="lead-name"><div class="lead-in"></div></dialog>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/desk.js"></script>
+  </body>
+</html>
