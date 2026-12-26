@@ -620,3 +620,11 @@ html:not(.shown) .top {
     margin: 0.7rem 0 0.1rem;
   }
 }
+
+.stage.flat #house {
+  opacity: 1;
+  background: 50% 60% / cover;
+}
+.flat-good {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}

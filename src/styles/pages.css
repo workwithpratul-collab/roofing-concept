@@ -737,4 +737,6 @@
     display: none;
   }
 }
-[data-at="areas"] .top:not(.solid) { background: var(--slate); }
+[data-at="areas"] .top:not(.solid) {
+  background: var(--slate);
+}

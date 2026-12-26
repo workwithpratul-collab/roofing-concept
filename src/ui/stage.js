@@ -86,6 +86,11 @@ export function startStage() {
   const show = (p) => {
     const up = smooth(0, 0.2, p);
     house?.set({ drop: DROP * (1 - up), wipe: smooth(0.24, 0.56, p), rain: still ? 0 : 1 });
+    // Without WebGL the same two pictures are simply swapped.
+    if (!house) {
+      canvas.style.backgroundImage = `url(${dir}${p > 0.42 ? "storm" : "slate"}.webp)`;
+      canvas.style.translate = `0 ${DROP * (1 - up) * 100}%`;
+    }
     title.style.transform = `translateY(${-up * 34}vh)`;
     title.style.opacity = String(1 - smooth(0.08, 0.2, p));
     panel.style.opacity = String(1 - smooth(0.02, 0.12, p));
@@ -109,9 +114,9 @@ export function startStage() {
   show(0);
 
   const place = () => {
-    if (!house) return;
-    const pic = house.tex.a ?? (s === "d" ? { w: 16, h: 9 } : { w: 9, h: 16 });
-    const f = cover(pic.w, pic.h, house.size.w, house.size.h, house.focus.x, house.focus.y);
+    const pic = s === "d" ? { w: 16, h: 9 } : { w: 9, h: 16 };
+    const at = house?.focus ?? { x: 0.5, y: 0.6 };
+    const f = cover(pic.w, pic.h, canvas.clientWidth, canvas.clientHeight, at.x, at.y);
     for (const r of rings) {
       const [x, y] = spots[s][/** @type {keyof typeof spots["d"]} */ (r.dataset.spot)];
       r.style.left = `${clamp((x - f[0]) / f[2], 0.09, 0.91) * 100}%`;
@@ -201,6 +206,7 @@ export function startStage() {
       gsap.to(house.values, { film: 1, duration: 0.3, onUpdate: () => house?.set({}) });
     } else {
       /** @type {HTMLImageElement} */ (need(".flat-bad", close)).src = bad.src;
+      /** @type {HTMLImageElement} */ (need(".flat-good", close)).src = good.src;
     }
     root.classList.add("arrived");
     close.inert = false;

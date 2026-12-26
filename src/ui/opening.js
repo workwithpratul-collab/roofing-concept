@@ -56,7 +56,7 @@ export async function open(root, scene) {
   const canvas = /** @type {HTMLCanvasElement} */ (need("canvas", root));
   const mark = need(".opening-mark", root);
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
-  if (!gl) return;
+  if (!gl) throw new Error("no webgl2"); // the caller lifts the curtain at once
   const W = innerWidth;
   const H = innerHeight;
   const dpr = Math.min(2, devicePixelRatio || 1);

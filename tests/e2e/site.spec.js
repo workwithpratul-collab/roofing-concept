@@ -154,3 +154,22 @@ test("everything is still there with motion turned off", async ({ browser }) => 
   await page.goto("/storm/");
   await expect(page.locator(".wind-name")).toHaveText("Gale");
 });
+
+test("without WebGL the house, the storm and a weak spot still show", async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    // @ts-expect-error only the one kind is refused
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return kind === "webgl2" ? null : get.call(this, kind, ...rest);
+    };
+  });
+  await page.goto("/");
+  await expect(page.locator(".opening")).toHaveCount(0);
+  await expect(page.locator("html")).toHaveClass(/shown/);
+  await expect(page.locator("#house")).toHaveCSS("background-image", /slate/);
+  await through(page, "#stage", 0.85);
+  await page.locator('.spot[data-spot="pipe"]').click();
+  await expect(page.getByRole("heading", { name: "The vent pipe" })).toBeVisible();
+  await page.goto("/storm/");
+  await expect(page.locator(".wind-name")).toHaveText("Gale");
+});
