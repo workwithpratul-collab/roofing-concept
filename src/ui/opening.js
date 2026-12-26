@@ -158,5 +158,5 @@ export async function open(root, scene) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   });
-  await new Promise((ok) => setTimeout(ok, 620));
+  await new Promise((ok) => setTimeout(ok, 1180));
 }
