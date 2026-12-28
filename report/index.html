@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#E4E8E6" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/roofing-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>A sample roof report | Lapwing Roofing (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/archivo-latin-wdth-normal-CJvAY45-.woff2">
+    <meta
+      name="description"
+      content="What you get after a roof check: a photo of every problem, how soon it matters, and three prices."
+    />
+    <script type="module" crossorigin src="../assets/chrome-_8ljGauB.js"></script>
+    <script type="module" crossorigin src="../assets/compare-DEEQ1Cg2.js"></script>
+    <script type="module" crossorigin src="../assets/page-8t6MFNja.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-Cmo0A-Gl.css">
+    <link rel="stylesheet" crossorigin href="../assets/pages-DExHIPSt.css">
+  </head>
+  <body data-at="report">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">
+    <svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 39 29H1Z" /></svg>
+    <span>Lapwing Roofing</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">Cost</a>
+    <a href="../work/">Our work</a>
+  </nav>
+  <a class="top-call" href="tel:+18605550142">(860) 555-0142</a>
+  <a class="slate-button small" href="../book/"
+    ><span>Book a roof check</span></a
+  >
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">What a roof costs</a>
+    <a href="../work/">Our work</a>
+    <a href="../areas/">Where we work</a>
+    <a href="../about/">Promise and warranty</a>
+  </nav>
+  <p><a href="tel:+18605550142">(860) 555-0142</a><br />Leaks answered day and night</p>
+</div>
+
+    <main id="main">
+      <section class="rep">
+        <header class="rep-top">
+          <div>
+            <h1 class="big">Your roof, on one page</h1>
+            <p class="rep-who lead">A sample report. Yours comes the same day we climb up.</p>
+          </div>
+          <dl class="rep-facts">
+            <div>
+              <dt>Roof</dt>
+              <dd>Slate, about 90 years old</dd>
+            </div>
+            <div>
+              <dt>Steepness</dt>
+              <dd>9 in 12</dd>
+            </div>
+            <div>
+              <dt>Overall</dt>
+              <dd>Sound, with two leaks</dd>
+            </div>
+          </dl>
+        </header>
+        <h2 class="mid rep-h">What we found</h2>
+        <ol class="finds"></ol>
+      </section>
+      <section class="deal dark" aria-labelledby="deal-title">
+        <div class="deal-in">
+          <div class="deal-words">
+            <h2 class="mid" id="deal-title">Three ways to deal with it</h2>
+            <p>
+              Pick one, or none. The price holds for 30 days and nothing is ordered until you say
+              so.
+            </p>
+          </div>
+          <form class="deal-form" novalidate>
+            <fieldset>
+              <legend class="sr">Choose what we do</legend>
+              <div class="deals"></div>
+            </fieldset>
+            <div class="sign">
+              <p class="sign-sum" aria-live="polite"></p>
+              <div class="field">
+                <label for="r-name">Type your full name to approve</label
+                ><input id="r-name" name="name" autocomplete="name" />
+                <p class="oops" id="e-sign"></p>
+              </div>
+              <div class="pad">
+                <p class="legend" id="pad-title">Then sign with your finger, if you like</p>
+                <canvas aria-labelledby="pad-title" role="img"></canvas>
+                <button class="line-link pad-clear" type="button" hidden>Clear it</button>
+              </div>
+              <button class="slate-button light" type="submit">
+                <span>Approve this work</span>
+              </button>
+              <p class="note">
+                A demo. Nothing is signed, ordered or paid. A real site records the date, the terms
+                and a copy for both sides.
+              </p>
+            </div>
+          </form>
+          <div class="signed" hidden>
+            <h2 class="mid" tabindex="-1">Approved. We order tomorrow morning.</h2>
+            <p class="signed-line"></p>
+            <p class="answer-acts">
+              <a class="slate-button light" href="../desk/"
+                ><span>See it on the lead board</span></a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="next">
+        <div class="wrap next-in">
+          <p>Want one of these for your own roof?</p>
+          <div class="answer-acts">
+            <a class="slate-button" href="../book/"><span>Book a roof check</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Rain only needs<br />one loose piece.</p>
+    <div class="foot-act">
+      <a class="slate-button light" href="../book/"><span>Book a roof check</span></a>
+      <a class="foot-tel" href="tel:+18605550142">(860) 555-0142</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Roofs</h2>
+        <a href="../replacement/">New roofs</a><a href="../repairs/">Repairs</a
+        ><a href="../storm/">Storm damage</a><a href="../materials/">Materials</a>
+      </div>
+      <div>
+        <h2>Deciding</h2>
+        <a href="../cost/">What a roof costs</a><a href="../work/">Our work</a
+        ><a href="../areas/">Where we work</a><a href="../about/">Promise and warranty</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The lead board</a><a href="../report/">A sample report</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Lapwing Roofing is not a real company. Prices, towns, homes
+      and names are samples, and every picture is a 3D render. In Connecticut a real roofer prints a
+      home improvement registration number in all advertising, so on a real site it goes here.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+18605550142">Call</a>
+  <a href="sms:+18605550142">Text</a>
+  <a href="../book/">Book a roof check</a>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#E4E8E6" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="./logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/roofing-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "./*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Lapwing Roofing | New roofs, repairs and storm damage (concept)</title>
+    <meta
+      name="description"
+      content="A concept website for a roofing company: see how a roof is built, where leaks start, and what a new one costs."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RoofingContractor",
+        "name": "Lapwing Roofing (concept, not a real company)",
+        "telephone": "+1-860-555-0142",
+        "areaServed": "Alder County, Connecticut (invented for this concept)",
+        "openingHours": "Mo-Fr 07:00-18:00",
+        "priceRange": "$$"
+      }
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="./house/t/slate.webp"
+      media="(max-aspect-ratio: 19/20)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./house/d/slate.webp"
+      media="(min-aspect-ratio: 19/20)"
+      fetchpriority="high"
+    />
+    <script>
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("seen");
+      } catch {}
+    </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a new roof cost?","acceptedAnswer":{"@type":"Answer","text":"A medium two-storey house comes to roughly $7,500 to $15,500 in shingle and $27,500 to $55,500 in slate. The calculator does it for your own size and slope."}},{"@type":"Question","name":"Is the roof check really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and you keep the photos whoever you hire. We make our money on the work, not on looking."}},{"@type":"Question","name":"Can I pay monthly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try the numbers before you talk to anybody. You see the monthly cost and the total you would pay."}},{"@type":"Question","name":"Will my insurance pay for storm damage?","acceptedAnswer":{"@type":"Answer","text":"Often, if the damage came from one storm and you report it in time. We photograph it and price it, and you send that to your insurer. We never promise a free roof. How a claim works."}},{"@type":"Question","name":"How long will you be on my house?","acceptedAnswer":{"@type":"Answer","text":"A shingle roof takes a day or two, slate about a week. The house is never left open overnight."}}]}</script>  <script type="module" crossorigin src="./assets/home-Dzal16mQ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/chrome-_8ljGauB.js">
+  <link rel="modulepreload" crossorigin href="./assets/house-DwXTuGRb.js">
+  <link rel="modulepreload" crossorigin href="./assets/feel-ZGUBEHt3.js">
+  <link rel="modulepreload" crossorigin href="./assets/build-C_KXtvSN.js">
+  <link rel="modulepreload" crossorigin href="./assets/estimate-AH2e5USh.js">
+  <link rel="modulepreload" crossorigin href="./assets/compare-DEEQ1Cg2.js">
+  <link rel="stylesheet" crossorigin href="./assets/chrome-Cmo0A-Gl.css">
+  <link rel="stylesheet" crossorigin href="./assets/home-DzPyL_EQ.css">
+</head>
+  <body data-hero>
+    <div class="opening" aria-hidden="true">
+      <canvas></canvas>
+      <svg class="opening-mark" viewBox="0 0 40 30"><path d="M20 1 39 29H1Z" /></svg>
+    </div>
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="./" aria-current="page">
+    <svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 39 29H1Z" /></svg>
+    <span>Lapwing Roofing</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="./replacement/">New roofs</a>
+    <a href="./repairs/">Repairs</a>
+    <a href="./storm/">Storm damage</a>
+    <a href="./materials/">Materials</a>
+    <a href="./cost/">Cost</a>
+    <a href="./work/">Our work</a>
+  </nav>
+  <a class="top-call" href="tel:+18605550142">(860) 555-0142</a>
+  <a class="slate-button small" href="./book/"
+    ><span>Book a roof check</span></a
+  >
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="./replacement/">New roofs</a>
+    <a href="./repairs/">Repairs</a>
+    <a href="./storm/">Storm damage</a>
+    <a href="./materials/">Materials</a>
+    <a href="./cost/">What a roof costs</a>
+    <a href="./work/">Our work</a>
+    <a href="./areas/">Where we work</a>
+    <a href="./about/">Promise and warranty</a>
+  </nav>
+  <p><a href="tel:+18605550142">(860) 555-0142</a><br />Leaks answered day and night</p>
+</div>
+
+    <main id="main">
+      <section class="stage" id="stage" aria-label="The house">
+        <div class="stage-in">
+          <div class="sky"></div>
+          <div class="sky sky-storm"></div>
+          <h1 class="stage-title">Every piece laps <br />the one below.</h1>
+          <canvas
+            id="house"
+            role="img"
+            aria-label="A white New England house with a slate roof, a brick chimney and copper gutters, among autumn trees"
+          ></canvas>
+          <p class="stage-lead">New roofs, repairs and storm damage across Alder County.</p>
+          <div class="stage-panel">
+            <p class="lead">New roofs, repairs and storm damage across Alder County.</p>
+            <div class="stage-acts">
+              <a class="slate-button" href="./book/"><span>Book a roof check</span></a>
+              <ul class="stage-facts">
+                <li>Free, with photos</li>
+                <li>A price in writing the same day</li>
+              </ul>
+            </div>
+            <p class="note">Concept website for a company that does not exist.</p>
+          </div>
+          <div class="stage-rain dark">
+            <h2 class="mid">Then it rains sideways for three days.</h2>
+          </div>
+          <div class="stage-spots dark" inert>
+            <h2 class="mid">Leaks start where the roof is interrupted.</h2>
+            <p>Four places cause most of the trouble. Open one.</p>
+            <button class="line-link stage-skip" type="button">Skip to how a roof is built</button>
+          </div>
+          <div class="rings">
+            <button class="spot" type="button" data-spot="chimney" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M31 5C15 4 5 16 6 31s13 25 27 23 23-14 21-27S44 6 27 7"
+                /></svg
+              ><span>Chimney</span>
+            </button>
+            <button class="spot" type="button" data-spot="valley" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M28 6C13 7 4 19 7 34s16 22 29 19 20-17 17-30S41 4 25 8"
+                /></svg
+              ><span>Valley</span>
+            </button>
+            <button class="spot" type="button" data-spot="pipe" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M33 5C17 3 5 14 5 30s12 26 28 24 22-13 21-27S45 7 29 7"
+                /></svg
+              ><span>Vent pipe</span>
+            </button>
+            <button class="spot" type="button" data-spot="eave" tabindex="-1">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  pathLength="1"
+                  d="M29 5C14 5 5 17 6 32s15 24 28 21 21-15 19-28S43 5 26 7"
+                /></svg
+              ><span>Eave</span>
+            </button>
+          </div>
+          <div class="close dark" inert>
+            <img class="flat-bad" alt="" />
+            <img class="flat-bad flat-good" alt="" />
+            <span class="close-line" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="0" />
+            <p class="close-tag left" aria-hidden="true">How we leave it</p>
+            <p class="close-tag right" aria-hidden="true">How we find it</p>
+            <div class="close-card">
+              <h3 class="mid" tabindex="-1"></h3>
+              <dl>
+                <div>
+                  <dt>How we find it</dt>
+                  <dd class="close-bad"></dd>
+                </div>
+                <div>
+                  <dt>How we leave it</dt>
+                  <dd class="close-good"></dd>
+                </div>
+              </dl>
+              <p class="close-acts">
+                <button
+                  class="slate-button light small close-next"
+                  type="button"
+                  data-spot="valley"
+                >
+                  <span></span>
+                </button>
+                <button class="line-link close-back" type="button">Back to the house</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="after lap" aria-label="What you get">
+        <p class="lead">
+          That overlap is the whole secret of a dry house. Book a check and we come and look at
+          yours.
+        </p>
+        <ul class="stage-facts">
+          <li>Free, with photos</li>
+          <li>A price in writing the same day</li>
+        </ul>
+        <a class="line-link" href="tel:+18605550142">(860) 555-0142</a>
+        <p class="note">Concept website for a company that does not exist.</p>
+      </section>
+      <section class="build lap" id="build" aria-labelledby="build-title">
+        <div class="build-in">
+          <div class="build-words">
+            <h2 class="mid" id="build-title">What goes on before the part you see</h2>
+            <ol class="build-steps"></ol>
+          </div>
+          <canvas
+            class="build-film"
+            role="img"
+            aria-label="A piece of roof being built, from bare rafters to finished slate"
+          ></canvas>
+          <input
+            class="sr build-range"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Move through the build"
+          />
+        </div>
+      </section>
+
+      <section class="top-of lap dark" id="top" aria-labelledby="top-title">
+        <div class="top-head">
+          <h2 class="mid" id="top-title">Up here without the ladder</h2>
+          <p>Drag to look around. Tap a ring to look closer.</p>
+        </div>
+        <div class="top-view">
+          <svg class="top-line" aria-hidden="true"><path /></svg>
+          <div class="top-call-out" hidden>
+            <div class="lens">
+              <img class="lens-bad" alt="" /><img class="lens-good" alt="" />
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path pathLength="1" d="M52 3C25 2 4 22 3 49s20 48 47 48 47-20 47-47S77 4 46 5" />
+              </svg>
+            </div>
+            <div class="top-card" aria-live="polite">
+              <h3 class="sub"></h3>
+              <p></p>
+            </div>
+          </div>
+        </div>
+        <div class="top-foot">
+          <div class="two-way" role="group" aria-label="State of the roof">
+            <button type="button" data-state="bad" aria-pressed="true">How we find it</button
+            ><button type="button" data-state="good" aria-pressed="false">How we leave it</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="roofs lap dark" id="roofs" aria-labelledby="roofs-title">
+        <div class="roofs-in">
+          <canvas role="img" aria-label="The same house with the roof you choose"></canvas>
+          <div class="roofs-words">
+            <h2 class="sub" id="roofs-title">Lay a different roof on it</h2>
+            <div class="roofs-names" role="radiogroup" aria-labelledby="roofs-title"></div>
+          </div>
+          <div class="roofs-card" aria-live="polite">
+            <p class="roofs-line"></p>
+            <fieldset class="roofs-size">
+              <legend>On a house this size</legend>
+              <div></div>
+            </fieldset>
+            <p class="roofs-total num"></p>
+            <dl>
+              <div>
+                <dt>Lasts</dt>
+                <dd class="roofs-years"></dd>
+              </div>
+              <div>
+                <dt>Weight</dt>
+                <dd class="roofs-weight"></dd>
+              </div>
+            </dl>
+            <p>
+              <a class="line-link roofs-link" href="./cost/">Measure it for your own house</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="snow lap dark" id="snow" aria-labelledby="snow-title">
+        <canvas
+          role="img"
+          aria-label="The same house in January, deep in snow, with its lights on"
+        ></canvas>
+        <div class="snow-words">
+          <h2 class="mid" id="snow-title">Then it is January</h2>
+          <p>
+            A foot of wet snow can weigh
+            <a href="https://basc.pnnl.gov/resource-guides/managing-snow-loads-roofs-and-decks"
+              >21 pounds on every square foot</a
+            >. On a house like this that is about ten family cars. It is why we look at the rafters
+            before we talk about slate.
+          </p>
+          <p class="snow-hint">Brush the snow away.</p>
+        </div>
+        <button class="slate-button light small snow-clear" type="button" aria-pressed="false">
+          <span>Clear all of it</span>
+        </button>
+      </section>
+
+      <section class="before lap wrap" aria-labelledby="before-title">
+        <div class="before-words">
+          <h2 class="mid" id="before-title">Pull the old roof off</h2>
+          <p>
+            A sample job: cedar over worn-out shingle, with new copper in both valleys. A real
+            client's photos go here.
+          </p>
+          <a class="line-link" href="./work/">See five sample jobs</a>
+        </div>
+        <div class="compare" data-compare data-start="38">
+          <img
+            src="./work/mill-0.webp"
+            srcset="./work/mill-0-m.webp 1080w, ./work/mill-0.webp 1600w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The house after: a new cedar roof with copper valleys"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="compare-old"
+            src="./work/mill-1.webp"
+            srcset="./work/mill-1-m.webp 1080w, ./work/mill-1.webp 1600w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The same house before: curled shingles with pieces missing"
+            width="1600"
+            height="1000"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="answer lap" aria-labelledby="answer-title">
+        <div class="wrap answer-in">
+          <div class="answer-words">
+            <h2 class="mid" id="answer-title">A missed call still gets an answer in seconds</h2>
+            <p class="lead">
+              Roofers are on roofs, so calls get missed. Ours get a text back in seconds, and a
+              person after that.
+            </p>
+            <chalk-line></chalk-line>
+            <ol class="answer-list">
+              <li>
+                <h3>You tell us what you see</h3>
+                <p>A few taps and a photo if you have one. No account.</p>
+              </li>
+              <li>
+                <h3>We climb up and take photos</h3>
+                <p>Every problem gets a picture, including the ones that can wait.</p>
+              </li>
+              <li>
+                <h3>You get one page</h3>
+                <p>
+                  What it needs, three prices, and what happens if you leave it.
+                  <a href="./report/">See a sample</a>.
+                </p>
+              </li>
+            </ol>
+            <p class="answer-acts">
+              <a class="slate-button" href="./book/"><span>Book a roof check</span></a
+              ><a class="line-link" href="./desk/">See what our office sees</a>
+            </p>
+          </div>
+          <figure class="phone" aria-labelledby="phone-cap">
+            <div class="phone-in">
+              <p class="phone-top">Lapwing Roofing</p>
+              <p class="phone-mid">Missed call, 7:42 am</p>
+              <p class="bubble us">
+                Sorry we missed you, we were on a roof. Is it leaking now, or can it wait for a call
+                back this afternoon? Reply LEAK or CALL.
+              </p>
+              <p class="bubble them">LEAK</p>
+              <p class="bubble us">
+                On our way to call you. Put a bucket under it and stay off the roof, please.
+              </p>
+            </div>
+            <figcaption id="phone-cap" class="note">
+              A simulation. This concept site sends no messages.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="lap wrap block two" aria-labelledby="ask-title">
+        <div class="stack">
+          <h2 class="mid" id="ask-title">What people ask before they call</h2>
+          <div class="chalked">
+            <h3 class="sub">A real client's proof goes here</h3>
+            <ul>
+              <li>Google rating and three recent reviews</li>
+              <li>State registration number</li>
+              <li>Insurance certificate, one tap to open</li>
+            </ul>
+            <p class="note">
+              Left empty on purpose. This company is invented, so its proof would be too.
+            </p>
+          </div>
+        </div>
+        <div class="asks">
+          <details class="ask">
+            <summary>What does a new roof cost?</summary>
+            <p>
+              A medium two-storey house comes to roughly $7,500 to $15,500 in shingle and $27,500 to
+              $55,500 in slate. <a href="./cost/">The calculator</a> does it for your own size and
+              slope.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Is the roof check really free?</summary>
+            <p>
+              Yes, and you keep the photos whoever you hire. We make our money on the work, not on
+              looking.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Can I pay monthly?</summary>
+            <p>
+              Yes. <a href="./cost/#pay">Try the numbers</a> before you talk to anybody. You see the
+              monthly cost and the total you would pay.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Will my insurance pay for storm damage?</summary>
+            <p>
+              Often, if the damage came from one storm and you report it in time. We photograph it
+              and price it, and you send that to your insurer. We never promise a free roof.
+              <a href="./storm/">How a claim works</a>.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>How long will you be on my house?</summary>
+            <p>
+              A shingle roof takes a day or two, slate about a week. The house is never left open
+              overnight.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Rain only needs<br />one loose piece.</p>
+    <div class="foot-act">
+      <a class="slate-button light" href="./book/"><span>Book a roof check</span></a>
+      <a class="foot-tel" href="tel:+18605550142">(860) 555-0142</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Roofs</h2>
+        <a href="./replacement/">New roofs</a><a href="./repairs/">Repairs</a
+        ><a href="./storm/">Storm damage</a><a href="./materials/">Materials</a>
+      </div>
+      <div>
+        <h2>Deciding</h2>
+        <a href="./cost/">What a roof costs</a><a href="./work/">Our work</a
+        ><a href="./areas/">Where we work</a><a href="./about/">Promise and warranty</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="./desk/">The lead board</a><a href="./report/">A sample report</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Lapwing Roofing is not a real company. Prices, towns, homes
+      and names are samples, and every picture is a 3D render. In Connecticut a real roofer prints a
+      home improvement registration number in all advertising, so on a real site it goes here.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+18605550142">Call</a>
+  <a href="sms:+18605550142">Text</a>
+  <a href="./book/">Book a roof check</a>
+</div>
+
+  </body>
+</html>

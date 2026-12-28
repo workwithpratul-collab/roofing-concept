@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#E4E8E6" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/roofing-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Where we work | Lapwing Roofing (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/archivo-latin-wdth-normal-CJvAY45-.woff2">
+    <meta
+      name="description"
+      content="The towns a sample roofing company covers, with driving distance and the roofs common there."
+    />
+    <script type="module" crossorigin src="../assets/chrome-_8ljGauB.js"></script>
+    <script type="module" crossorigin src="../assets/compare-DEEQ1Cg2.js"></script>
+    <script type="module" crossorigin src="../assets/page-8t6MFNja.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-Cmo0A-Gl.css">
+    <link rel="stylesheet" crossorigin href="../assets/pages-DExHIPSt.css">
+  </head>
+  <body data-at="areas" class="dark-top">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">
+    <svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 39 29H1Z" /></svg>
+    <span>Lapwing Roofing</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">Cost</a>
+    <a href="../work/">Our work</a>
+  </nav>
+  <a class="top-call" href="tel:+18605550142">(860) 555-0142</a>
+  <a class="slate-button small" href="../book/"
+    ><span>Book a roof check</span></a
+  >
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">What a roof costs</a>
+    <a href="../work/">Our work</a>
+    <a href="../areas/" aria-current="page">Where we work</a>
+    <a href="../about/">Promise and warranty</a>
+  </nav>
+  <p><a href="tel:+18605550142">(860) 555-0142</a><br />Leaks answered day and night</p>
+</div>
+
+    <main id="main">
+      <section class="areas dark">
+        <div class="areas-words">
+          <h1 class="big">Within 25 miles of the yard</h1>
+          <form class="areas-find" role="search">
+            <label for="town">Your town</label
+            ><input id="town" list="towns" autocomplete="off" placeholder="Start typing" /><datalist
+              id="towns"
+            ></datalist>
+          </form>
+          <div class="areas-out" aria-live="polite">
+            <h2 class="mid"></h2>
+            <p></p>
+            <a class="line-link" href="../book/">Book a roof check there</a>
+          </div>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <div class="map-towns"></div>
+        </div>
+      </section>
+      <section class="wrap block two">
+        <h2 class="mid">Why we stop at 25 miles</h2>
+        <div class="stack">
+          <p>
+            A roofer who drives two hours to your house will not drive back for one lifted slate. We
+            want to be close enough to come back.
+          </p>
+          <p class="note">
+            Alder County and its towns are invented. On a real site each town gets its own page,
+            with jobs done there, because that is how people search: the town, then the word roofer.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Rain only needs<br />one loose piece.</p>
+    <div class="foot-act">
+      <a class="slate-button light" href="../book/"><span>Book a roof check</span></a>
+      <a class="foot-tel" href="tel:+18605550142">(860) 555-0142</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Roofs</h2>
+        <a href="../replacement/">New roofs</a><a href="../repairs/">Repairs</a
+        ><a href="../storm/">Storm damage</a><a href="../materials/">Materials</a>
+      </div>
+      <div>
+        <h2>Deciding</h2>
+        <a href="../cost/">What a roof costs</a><a href="../work/">Our work</a
+        ><a href="../areas/">Where we work</a><a href="../about/">Promise and warranty</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The lead board</a><a href="../report/">A sample report</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Lapwing Roofing is not a real company. Prices, towns, homes
+      and names are samples, and every picture is a 3D render. In Connecticut a real roofer prints a
+      home improvement registration number in all advertising, so on a real site it goes here.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+18605550142">Call</a>
+  <a href="sms:+18605550142">Text</a>
+  <a href="../book/">Book a roof check</a>
+</div>
+
+  </body>
+</html>

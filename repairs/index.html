@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#E4E8E6" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/roofing-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>Roof repairs | Lapwing Roofing (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/archivo-latin-wdth-normal-CJvAY45-.woff2">
+    <meta
+      name="description"
+      content="Where roofs leak, what you notice from inside, and how each place is repaired."
+    />
+    <script type="module" crossorigin src="../assets/chrome-_8ljGauB.js"></script>
+    <script type="module" crossorigin src="../assets/compare-DEEQ1Cg2.js"></script>
+    <script type="module" crossorigin src="../assets/page-8t6MFNja.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-Cmo0A-Gl.css">
+    <link rel="stylesheet" crossorigin href="../assets/pages-DExHIPSt.css">
+  </head>
+  <body data-at="repairs">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">
+    <svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 39 29H1Z" /></svg>
+    <span>Lapwing Roofing</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/" aria-current="page">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">Cost</a>
+    <a href="../work/">Our work</a>
+  </nav>
+  <a class="top-call" href="tel:+18605550142">(860) 555-0142</a>
+  <a class="slate-button small" href="../book/"
+    ><span>Book a roof check</span></a
+  >
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../replacement/">New roofs</a>
+    <a href="../repairs/" aria-current="page">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">What a roof costs</a>
+    <a href="../work/">Our work</a>
+    <a href="../areas/">Where we work</a>
+    <a href="../about/">Promise and warranty</a>
+  </nav>
+  <p><a href="tel:+18605550142">(860) 555-0142</a><br />Leaks answered day and night</p>
+</div>
+
+    <main id="main">
+      <section class="head">
+        <h1 class="big">Find the leak, fix the leak, leave the rest alone.</h1>
+        <p class="lead">
+          Most leaking roofs do not need replacing. If yours does, we will show you why in photos.
+        </p>
+      </section>
+      <section class="wrap urgent">
+        <h2 class="sub">Leaking right now?</h2>
+        <ol>
+          <li>Move what you can and put a bucket under it.</li>
+          <li>If the ceiling bulges, make a small hole at the lowest point so it drains.</li>
+          <li>If water is near a light or a socket, switch that circuit off.</li>
+          <li>
+            Stay off the roof. <a href="tel:+18605550142">Call (860) 555-0142</a>, day or night.
+          </li>
+        </ol>
+      </section>
+      <nav class="wrap stains" aria-labelledby="stains-title">
+        <h2 class="mid" id="stains-title">What do you see from inside?</h2>
+        <ul>
+          <li><a href="#chimney">A stain beside the fireplace</a></li>
+          <li><a href="#valley">A drip hours after the rain</a></li>
+          <li><a href="#pipe">A round stain in the bathroom</a></li>
+          <li><a href="#eave">Icicles, or peeling paint outside</a></li>
+        </ul>
+      </nav>
+      <section class="wrap spot-row" id="chimney" tabindex="-1">
+        <div class="compare" data-compare data-start="56">
+          <img
+            src="../house/d/chimney-dry.webp"
+            srcset="../house/d/chimney-dry-m.webp 1080w, ../house/d/chimney-dry.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The chimney after our repair"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          /><img
+            class="compare-old"
+            src="../house/d/chimney-bad.webp"
+            srcset="../house/d/chimney-bad-m.webp 1080w, ../house/d/chimney-bad.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The chimney as we often find it"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </div>
+        <div class="spot-words">
+          <h2 class="mid">The chimney</h2>
+          <dl>
+            <div>
+              <dt>What you notice inside</dt>
+              <dd>A brown stain on the wall beside the fireplace, worst after wind.</dd>
+            </div>
+            <div>
+              <dt>What we find</dt>
+              <dd>Roof cement smeared where metal should be. It cracks in a few winters.</dd>
+            </div>
+            <div>
+              <dt>What we leave</dt>
+              <dd>Copper stepped up the brick, one piece per course, each covered by the next.</dd>
+            </div>
+            <div>
+              <dt>Sample price, done properly</dt>
+              <dd class="num">From $1,850</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap spot-row flip" id="valley" tabindex="-1">
+        <div class="compare" data-compare data-start="44">
+          <img
+            src="../house/d/valley-dry.webp"
+            srcset="../house/d/valley-dry-m.webp 1080w, ../house/d/valley-dry.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The valley after our repair"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          /><img
+            class="compare-old"
+            src="../house/d/valley-bad.webp"
+            srcset="../house/d/valley-bad-m.webp 1080w, ../house/d/valley-bad.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The valley as we often find it"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </div>
+        <div class="spot-words">
+          <h2 class="mid">The valley</h2>
+          <dl>
+            <div>
+              <dt>What you notice inside</dt>
+              <dd>A drip in the middle of a room, hours after the rain has stopped.</dd>
+            </div>
+            <div>
+              <dt>What we find</dt>
+              <dd>Leaves pack into the line where two slopes meet and hold the water there.</dd>
+            </div>
+            <div>
+              <dt>What we leave</dt>
+              <dd>A clear copper channel with the slates trimmed back on both sides.</dd>
+            </div>
+            <div>
+              <dt>Sample price, done properly</dt>
+              <dd class="num">From $2,400</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap spot-row" id="pipe" tabindex="-1">
+        <div class="compare" data-compare data-start="52">
+          <img
+            src="../house/d/pipe-dry.webp"
+            srcset="../house/d/pipe-dry-m.webp 1080w, ../house/d/pipe-dry.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The vent pipe after our repair"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          /><img
+            class="compare-old"
+            src="../house/d/pipe-bad.webp"
+            srcset="../house/d/pipe-bad-m.webp 1080w, ../house/d/pipe-bad.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The vent pipe as we often find it"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </div>
+        <div class="spot-words">
+          <h2 class="mid">The vent pipe</h2>
+          <dl>
+            <div>
+              <dt>What you notice inside</dt>
+              <dd>A round stain on the bathroom ceiling.</dd>
+            </div>
+            <div>
+              <dt>What we find</dt>
+              <dd>Sun splits the rubber collar long before the roof wears out.</dd>
+            </div>
+            <div>
+              <dt>What we leave</dt>
+              <dd>A copper boot that turns down inside the pipe, with no rubber left to split.</dd>
+            </div>
+            <div>
+              <dt>Sample price, done properly</dt>
+              <dd class="num">From $480</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap spot-row flip" id="eave" tabindex="-1">
+        <div class="compare" data-compare data-start="48">
+          <img
+            src="../house/d/eave-dry.webp"
+            srcset="../house/d/eave-dry-m.webp 1080w, ../house/d/eave-dry.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The eave after our repair"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          /><img
+            class="compare-old"
+            src="../house/d/eave-bad.webp"
+            srcset="../house/d/eave-bad-m.webp 1080w, ../house/d/eave-bad.webp 1920w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
+            alt="The eave as we often find it"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+        </div>
+        <div class="spot-words">
+          <h2 class="mid">The eave</h2>
+          <dl>
+            <div>
+              <dt>What you notice inside</dt>
+              <dd>Peeling paint outside, or icicles as thick as your arm.</dd>
+            </div>
+            <div>
+              <dt>What we find</dt>
+              <dd>A full gutter backs up under the first course, and moss lifts it.</dd>
+            </div>
+            <div>
+              <dt>What we leave</dt>
+              <dd>A clean half-round gutter and a metal edge that throws every drop into it.</dd>
+            </div>
+            <div>
+              <dt>Sample price, done properly</dt>
+              <dd class="num">From $260</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="next">
+        <div class="wrap next-in">
+          <p>Not sure which one it is? Tell us what you see from inside.</p>
+          <div class="answer-acts">
+            <a class="slate-button" href="../book/"><span>Book a roof check</span></a
+            ><a class="line-link" href="../report/">See a sample report</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Rain only needs<br />one loose piece.</p>
+    <div class="foot-act">
+      <a class="slate-button light" href="../book/"><span>Book a roof check</span></a>
+      <a class="foot-tel" href="tel:+18605550142">(860) 555-0142</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Roofs</h2>
+        <a href="../replacement/">New roofs</a><a href="../repairs/">Repairs</a
+        ><a href="../storm/">Storm damage</a><a href="../materials/">Materials</a>
+      </div>
+      <div>
+        <h2>Deciding</h2>
+        <a href="../cost/">What a roof costs</a><a href="../work/">Our work</a
+        ><a href="../areas/">Where we work</a><a href="../about/">Promise and warranty</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The lead board</a><a href="../report/">A sample report</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Lapwing Roofing is not a real company. Prices, towns, homes
+      and names are samples, and every picture is a 3D render. In Connecticut a real roofer prints a
+      home improvement registration number in all advertising, so on a real site it goes here.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+18605550142">Call</a>
+  <a href="sms:+18605550142">Text</a>
+  <a href="../book/">Book a roof check</a>
+</div>
+
+  </body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#E4E8E6" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta
+  property="og:image"
+  content="https://workwithpratul-collab.github.io/roofing-concept/share.jpg"
+/>
+<meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "../*" }, "eagerness": "moderate" }]
+  }
+</script>
+
+    <title>New roofs | Lapwing Roofing (concept)</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/archivo-latin-wdth-normal-CJvAY45-.woff2">
+    <meta
+      name="description"
+      content="What a full roof replacement includes, day by day, from the first photo to the last magnet sweep."
+    />
+    <script type="module" crossorigin src="../assets/chrome-_8ljGauB.js"></script>
+    <script type="module" crossorigin src="../assets/compare-DEEQ1Cg2.js"></script>
+    <script type="module" crossorigin src="../assets/page-8t6MFNja.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/chrome-Cmo0A-Gl.css">
+    <link rel="stylesheet" crossorigin href="../assets/pages-DExHIPSt.css">
+  </head>
+  <body data-at="replacement">
+    <a class="skip" href="#main">Skip to the page</a>
+<header class="top" data-top>
+  <a class="brand" href="../">
+    <svg class="brand-mark" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 39 29H1Z" /></svg>
+    <span>Lapwing Roofing</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../replacement/" aria-current="page">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">Cost</a>
+    <a href="../work/">Our work</a>
+  </nav>
+  <a class="top-call" href="tel:+18605550142">(860) 555-0142</a>
+  <a class="slate-button small" href="../book/"
+    ><span>Book a roof check</span></a
+  >
+  <button
+    class="menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+  >
+    <i></i><i></i>
+  </button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="All pages">
+    <a href="../replacement/" aria-current="page">New roofs</a>
+    <a href="../repairs/">Repairs</a>
+    <a href="../storm/">Storm damage</a>
+    <a href="../materials/">Materials</a>
+    <a href="../cost/">What a roof costs</a>
+    <a href="../work/">Our work</a>
+    <a href="../areas/">Where we work</a>
+    <a href="../about/">Promise and warranty</a>
+  </nav>
+  <p><a href="tel:+18605550142">(860) 555-0142</a><br />Leaks answered day and night</p>
+</div>
+
+    <main id="main">
+      <section class="head">
+        <h1 class="big">A new roof takes about a week. It should outlast your mortgage.</h1>
+        <p class="lead">Here is what happens on your house, in order, with nothing left out.</p>
+      </section>
+      <div class="head-pic">
+        <img
+          src="../page/top.webp"
+          srcset="../page/top-m.webp 1080w, ../page/top.webp 1920w"
+          sizes="(max-width: 60rem) 92vw, 1600px"
+          alt="The house from above, showing every slope of its slate roof"
+          width="1920"
+          height="1200"
+          fetchpriority="high"
+          style="object-position: 50% 50%"
+        />
+      </div>
+      <section class="wrap block two">
+        <div class="stack">
+          <h2 class="mid">Day by day</h2>
+          <p>
+            For a house like the one above. A simple shingle roof is quicker, and heavy slate takes
+            longer.
+          </p>
+        </div>
+        <ol class="rows days">
+          <li>
+            <h3>Before we start</h3>
+            <p>
+              You choose the material and the color with samples on your own roof, in your own
+              light. We bring the permit.
+            </p>
+          </li>
+          <li>
+            <h3>Day 1</h3>
+            <p>
+              Tarps over the garden and the windows. The old roof comes off, one side at a time, so
+              the house is never left open overnight.
+            </p>
+          </li>
+          <li>
+            <h3>Day 2</h3>
+            <p>
+              We check every board and rafter. If something is soft you get a photo and a price
+              before we touch it.
+            </p>
+          </li>
+          <li>
+            <h3>Days 3 and 4</h3>
+            <p>Ice barrier, metal edge, underlayment, then the first courses.</p>
+          </li>
+          <li>
+            <h3>Days 5 and 6</h3>
+            <p>The rest of the roof, with copper around everything that sticks out of it.</p>
+          </li>
+          <li>
+            <h3>Last day</h3>
+            <p>
+              Gutters cleaned, lawn swept with a magnet for nails, and a walk round the house
+              together.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="build lap" id="build" aria-labelledby="build-title">
+        <div class="build-in">
+          <div class="build-words">
+            <h2 class="mid" id="build-title">Seven layers, in order</h2>
+            <ol class="build-steps"></ol>
+          </div>
+          <canvas
+            class="build-film"
+            role="img"
+            aria-label="A piece of roof being built, from bare rafters to finished slate"
+          ></canvas>
+          <input
+            class="sr build-range"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Move through the build"
+          />
+        </div>
+      </section>
+      <section class="lap wrap block two">
+        <h2 class="mid">What the price includes</h2>
+        <ul class="ticks">
+          <li>Taking off and hauling away the old roof</li>
+          <li>The permit and the town inspection</li>
+          <li>Up to six new boards, so small surprises cost nothing</li>
+          <li>Ice barrier along every eave and valley</li>
+          <li>New metal around every chimney, pipe and wall</li>
+          <li>New ridge vent, so the attic can breathe</li>
+          <li>A photo of each layer before it is covered</li>
+        </ul>
+      </section>
+      <section class="next">
+        <div class="wrap next-in">
+          <p>Find out what a roof like this costs on your house.</p>
+          <div class="answer-acts">
+            <a class="slate-button" href="../cost/"><span>Open the calculator</span></a
+            ><a class="line-link" href="../book/">Book a roof check</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+  <div class="foot-in">
+    <p class="foot-line">Rain only needs<br />one loose piece.</p>
+    <div class="foot-act">
+      <a class="slate-button light" href="../book/"><span>Book a roof check</span></a>
+      <a class="foot-tel" href="tel:+18605550142">(860) 555-0142</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Roofs</h2>
+        <a href="../replacement/">New roofs</a><a href="../repairs/">Repairs</a
+        ><a href="../storm/">Storm damage</a><a href="../materials/">Materials</a>
+      </div>
+      <div>
+        <h2>Deciding</h2>
+        <a href="../cost/">What a roof costs</a><a href="../work/">Our work</a
+        ><a href="../areas/">Where we work</a><a href="../about/">Promise and warranty</a>
+      </div>
+      <div>
+        <h2>For the office</h2>
+        <a href="../desk/">The lead board</a><a href="../report/">A sample report</a>
+      </div>
+    </nav>
+    <p class="foot-small">
+      <strong>Concept website.</strong> Lapwing Roofing is not a real company. Prices, towns, homes
+      and names are samples, and every picture is a 3D render. In Connecticut a real roofer prints a
+      home improvement registration number in all advertising, so on a real site it goes here.
+    </p>
+  </div>
+</footer>
+<div class="reach" data-reach>
+  <a href="tel:+18605550142">Call</a>
+  <a href="sms:+18605550142">Text</a>
+  <a href="../book/">Book a roof check</a>
+</div>
+
+  </body>
+</html>
