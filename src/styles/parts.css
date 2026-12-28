@@ -114,10 +114,12 @@
     linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
     linear-gradient(transparent, #000 5%, #000 95%, transparent);
   mask-composite: intersect;
-  width: 112%;
+  /* The picture is 4 by 3 and the roof reaches its lower edge, so it is never taller than the space under the menu. */
+  width: min(112%, (100vh - 7rem) * 1.333);
+  width: min(112%, (100svh - 7rem) * 1.333);
   max-width: none;
   justify-self: center;
-  margin-left: -6%;
+  margin-left: max(-6%, -6rem);
 }
 .build-steps li {
   border-top: 1px solid var(--line);

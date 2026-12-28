@@ -244,6 +244,31 @@ test("pages know whether they are later or earlier in the menu", async ({ page }
   await expect.poll(turn).toBe("back");
 });
 
+test("the whole piece of roof fits on the screen while it is built", async ({ page, isMobile }) => {
+  test.skip(isMobile, "On a phone the picture is square and scrolls with the page.");
+  for (const size of [
+    { width: 1890, height: 905 },
+    { width: 1366, height: 650 },
+  ]) {
+    await page.setViewportSize(size);
+    await visit(page, "");
+    await page.evaluate(() => {
+      const b = /** @type {HTMLElement} */ (document.querySelector("#build"));
+      scrollTo(0, b.getBoundingClientRect().top + scrollY + (b.offsetHeight - innerHeight) * 0.9);
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const r = /** @type {Element} */ (
+            document.querySelector(".build-film")
+          ).getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight;
+        }),
+      )
+      .toBe(true);
+  }
+});
+
 test("the snow can be cleared without a hand on it", async ({ page }) => {
   await visit(page, "");
   const snow = page.locator("#snow");
