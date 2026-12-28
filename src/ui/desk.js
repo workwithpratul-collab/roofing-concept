@@ -16,6 +16,7 @@ import {
 } from "../domain/leads.js";
 import { clearLeads, readLeads, saveLeads } from "../data/store.js";
 import { all, el, need } from "./dom.js";
+import { tick } from "./feel.js";
 import { ROOT, still } from "../config.js";
 
 /** @typedef {import("../domain/leads.js").Lead} Lead */
@@ -42,6 +43,7 @@ export function startDesk() {
     if (!l) return;
     swap(l, move(l, step, Date.now()));
     fresh = id;
+    tick(step > 0 ? 12 : 6);
     draw();
     /** @type {HTMLElement|null} */ (
       board.querySelector(`[data-id="${CSS.escape(id)}"] .card-open`)
@@ -168,6 +170,7 @@ export function startDesk() {
   /** @param {Lead} l @param {number} now */
   function card(l, now) {
     const li = el("li", `card${l.id === fresh ? " fresh" : ""}`);
+    if (l.stage === "won") li.classList.add("won");
     li.dataset.id = l.id;
     li.draggable = true;
     li.addEventListener("dragstart", () => {

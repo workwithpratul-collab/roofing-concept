@@ -4,6 +4,7 @@ import { ROOFS } from "../data/words.js";
 import { dollars, HOUSES, quick } from "../domain/estimate.js";
 import { el, near, need, picture } from "./dom.js";
 import { House } from "./house.js";
+import { roll, tick } from "./feel.js";
 import { gsap } from "./motion.js";
 
 /** @param {HTMLElement} root */
@@ -22,7 +23,7 @@ export function startRoofs(root) {
   let size = "medium";
   const total = () => {
     const r = quick(size, /** @type {import("../domain/estimate.js").Material} */ (now));
-    need(".roofs-total", root).textContent = `${dollars(r.low)} to ${dollars(r.high)}`;
+    roll(need(".roofs-total", root), `${dollars(r.low)} to ${dollars(r.high)}`);
   };
   for (const [id, h] of Object.entries(HOUSES)) {
     const l = el("label");
@@ -52,6 +53,7 @@ export function startRoofs(root) {
     if (id === now) return;
     const me = ++turn;
     now = id;
+    tick();
     facts(id);
     const next = await picture(`${dir}${id}-full.webp`);
     if (me !== turn || !house) {

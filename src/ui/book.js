@@ -1,9 +1,10 @@
 // Booking: one question per screen, mostly taps. A leak skips straight to the phone.
-import { ROOT } from "../config.js";
+import { ROOT, still } from "../config.js";
 import { readLeads, saveLeads } from "../data/store.js";
 import { calendar, NEEDS, openDays, PATHS, phone, problems, ROOF_NOW } from "../domain/booking.js";
 import { textFor } from "../domain/leads.js";
-import { all, el, need } from "./dom.js";
+import { all, el, need, ring } from "./dom.js";
+import { tick } from "./feel.js";
 import { shrink } from "./photo.js";
 
 /** @typedef {import("../domain/booking.js").Need} Need */
@@ -72,13 +73,17 @@ export function startBook() {
         p.alt = "";
         p.width = 560;
         p.height = 380;
-        l.append(i, p, el("span", "", text));
+        l.append(i, p, ring(), el("span", "", text));
       } else {
         l.classList.add("plain");
         l.append(i, el("span", "", text));
       }
       box.append(l);
-      l.addEventListener("click", (e) => e.detail > 0 && setTimeout(() => done(id), 180));
+      l.addEventListener("click", (e) => {
+        if (!e.detail) return;
+        tick();
+        setTimeout(() => done(id), still ? 60 : 420); // long enough to see the ring close
+      });
       i.addEventListener("keydown", (e) => {
         if (e.key !== "Enter") return;
         e.preventDefault();

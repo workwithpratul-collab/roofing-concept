@@ -82,6 +82,19 @@ export function startStage() {
   const rings = all(".spot", root);
   const sky2 = need(".sky-storm", root);
   let open = false;
+  let struck = false;
+  /** One soft flash as the storm settles in. Never more than one, so it is safe for everyone. */
+  const bolt = document.createElement("div");
+  bolt.className = "bolt";
+  bolt.setAttribute("aria-hidden", "true");
+  canvas.after(bolt);
+  const flash = () => {
+    struck = true;
+    bolt.animate([{ opacity: 0 }, { opacity: 0.5, offset: 0.12 }, { opacity: 0 }], {
+      duration: 900,
+      easing: "ease-out",
+    });
+  };
   /** @param {number} p */
   const show = (p) => {
     const up = smooth(0, 0.2, p);
@@ -100,6 +113,8 @@ export function startStage() {
     const words = smooth(0.42, 0.5, p) * (1 - smooth(0.62, 0.67, p));
     rainWords.style.opacity = String(words);
     rainWords.style.transform = `translateY(${(1 - smooth(0.42, 0.52, p)) * 40}px)`;
+    if (p > 0.6 && !struck && !still) flash();
+    if (p < 0.3) struck = false;
     const on = p > 0.7;
     root.classList.toggle("spotting", on);
     spotWords.inert = !on || open;

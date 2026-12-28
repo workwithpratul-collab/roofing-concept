@@ -3,6 +3,7 @@
 import { ROOT, still } from "../config.js";
 import { STEPS } from "../data/words.js";
 import { clamp, el, near, need } from "./dom.js";
+import { tick } from "./feel.js";
 import { gsap, ScrollTrigger, travel } from "./motion.js";
 
 const LAST = 7;
@@ -135,7 +136,10 @@ export function startBuild(root) {
         onUpdate: () => film(v.t / LAST),
       });
     };
-    next.addEventListener("click", () => go(now === STEPS.length - 1 ? 0 : now + 1));
+    next.addEventListener("click", () => {
+      tick();
+      go(now === STEPS.length - 1 ? 0 : now + 1);
+    });
     back.addEventListener("click", () => go(now - 1));
     // A sideways swipe on the picture does the same as the buttons.
     let x0 = 0;

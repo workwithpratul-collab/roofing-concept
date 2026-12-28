@@ -5,6 +5,8 @@ import { dollars, monthly } from "../domain/estimate.js";
 import { textFor } from "../domain/leads.js";
 import { choice, CHOICES, FINDINGS, WHEN } from "../domain/report.js";
 import { el, need } from "./dom.js";
+import { tick } from "./feel.js";
+import { startPad } from "./pad.js";
 
 export function startReport() {
   const id = decodeURIComponent(location.hash.slice(1));
@@ -68,6 +70,7 @@ export function startReport() {
   box.addEventListener("change", sum);
   sum();
 
+  const signed = startPad(need(".pad", form));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = /** @type {HTMLInputElement} */ (need("#r-name", form));
@@ -109,6 +112,14 @@ export function startReport() {
     done.hidden = false;
     need(".signed-line", done).textContent =
       `${who} chose "${c.name}" for ${dollars(c.cost)}. The office sees it straight away.`;
+    const ink = signed();
+    if (ink) {
+      const i = el("img", "signed-ink");
+      i.src = ink;
+      i.alt = `Signature of ${who}`;
+      need(".signed-line", done).after(i);
+    }
+    tick(20);
     need("h2", done).focus();
   });
 }

@@ -10,3 +10,24 @@
 />
 <meta property="og:image:alt" content="A white house with a slate roof among autumn trees" />
 <meta name="twitter:card" content="summary_large_image" />
+<style>
+  /* Here and not in the style file, so it is known before the first picture of the page is made. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+</style>
+<script>
+  // A page change that cannot be animated simply happens; it is not an error.
+  for (const n of ["pageswap", "pagereveal"])
+    addEventListener(n, (e) => {
+      e.viewTransition?.ready.catch(() => {});
+      e.viewTransition?.finished.catch(() => {});
+    });
+</script>
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "%root%*" }, "eagerness": "moderate" }]
+  }
+</script>

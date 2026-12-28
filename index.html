@@ -169,6 +169,25 @@
         </div>
       </section>
 
+      <section class="top-of lap dark" id="top" aria-labelledby="top-title">
+        <div class="top-head">
+          <h2 class="mid" id="top-title">Up here without the ladder</h2>
+          <p>Drag to look around. This is the part of your house you never see.</p>
+        </div>
+        <div class="top-view">
+          <div class="top-card" aria-live="polite" hidden>
+            <h3 class="sub"></h3>
+            <p></p>
+          </div>
+        </div>
+        <div class="top-foot">
+          <div class="two-way" role="group" aria-label="State of the roof">
+            <button type="button" data-state="bad" aria-pressed="true">How we find it</button
+            ><button type="button" data-state="good" aria-pressed="false">How we leave it</button>
+          </div>
+        </div>
+      </section>
+
       <section class="roofs lap dark" id="roofs" aria-labelledby="roofs-title">
         <div class="roofs-in">
           <canvas role="img" aria-label="The same house with the roof you choose"></canvas>
@@ -198,6 +217,27 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <section class="snow lap dark" id="snow" aria-labelledby="snow-title">
+        <canvas
+          role="img"
+          aria-label="The same house in January, deep in snow, with its lights on"
+        ></canvas>
+        <div class="snow-words">
+          <h2 class="mid" id="snow-title">Then it is January</h2>
+          <p>
+            A foot of wet snow can weigh
+            <a href="https://basc.pnnl.gov/resource-guides/managing-snow-loads-roofs-and-decks"
+              >21 pounds on every square foot</a
+            >. On a house like this that is about ten family cars. It is why we look at the rafters
+            before we talk about slate.
+          </p>
+          <p class="snow-hint">Brush the snow away.</p>
+        </div>
+        <button class="slate-button light small snow-clear" type="button" aria-pressed="false">
+          <span>Clear all of it</span>
+        </button>
       </section>
 
       <section class="before lap wrap" aria-labelledby="before-title">

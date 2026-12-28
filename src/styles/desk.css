@@ -398,3 +398,26 @@ dialog.lead[open] {
 [data-at="desk"] .reach {
   display: none;
 }
+.card.won .card-open strong::after {
+  content: "";
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.45rem;
+  margin-left: 0.55rem;
+  translate: 0 -0.25rem;
+  border: solid var(--chalk);
+  border-width: 0 0 3px 3px;
+  rotate: -45deg;
+}
+.card.won.fresh .card-open strong::after {
+  animation: struck 0.5s 0.25s var(--ease) backwards;
+}
+@keyframes struck {
+  from {
+    clip-path: inset(-2rem 100% -2rem 0);
+    scale: 1.6;
+  }
+  to {
+    clip-path: inset(-2rem -1rem -2rem 0);
+  }
+}

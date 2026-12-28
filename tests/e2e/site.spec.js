@@ -182,6 +182,44 @@ test("the price from the calculator travels to the booking", async ({ page }) =>
   await expect(page.locator(".chips")).toContainText("Natural slate, $32,000 to $64,000");
 });
 
+test("the view from the roof turns, and shows the roof before and after", async ({ page }) => {
+  await visit(page, "");
+  const top = page.locator("#top");
+  await top.scrollIntoViewIfNeeded();
+  await expect(top).toHaveClass(/ready/, { timeout: 10000 });
+  await top.getByRole("button", { name: "Look right" }).click();
+  await top.getByRole("button", { name: "Look left" }).click();
+  await page.waitForTimeout(1500);
+  await top.locator(".top-pin", { hasText: "Chimney" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(top.locator(".top-card h3")).toHaveText("The chimney");
+  const found = await top.locator(".top-card p").textContent();
+  await top.getByRole("button", { name: "How we leave it" }).click();
+  await expect(top.locator(".top-card p")).not.toHaveText(found ?? "");
+});
+
+test("the snow can be cleared without a hand on it", async ({ page }) => {
+  await visit(page, "");
+  const snow = page.locator("#snow");
+  await snow.scrollIntoViewIfNeeded();
+  await expect(snow).toHaveClass(/ready/, { timeout: 10000 });
+  await snow.getByRole("button", { name: "Clear all of it" }).press("Enter");
+  await expect(snow.getByRole("button", { name: "Let it snow" })).toBeVisible();
+});
+
+test("a report can be signed with a finger, and the mark can be wiped", async ({ page }) => {
+  await visit(page, "report/#s3");
+  const pad = page.locator(".pad canvas");
+  await pad.scrollIntoViewIfNeeded();
+  const b = /** @type {{x:number,y:number}} */ (await pad.boundingBox());
+  await page.mouse.move(b.x + 30, b.y + 50);
+  await page.mouse.down();
+  await page.mouse.move(b.x + 120, b.y + 70, { steps: 6 });
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Clear it" }).click();
+  await expect(page.getByRole("button", { name: "Clear it" })).toBeHidden();
+});
+
 test("a report can be approved, and the office sees it won", async ({ page }) => {
   await visit(page, "desk/");
   await page.goto("/report/#s3");

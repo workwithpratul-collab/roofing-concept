@@ -2,7 +2,7 @@
 import { ROOT } from "../config.js";
 import { angle, dollars, estimate, MATERIALS, monthly } from "../domain/estimate.js";
 import { all, clamp, el, need } from "./dom.js";
-import { gsap } from "./motion.js";
+import { roll, tick } from "./feel.js";
 
 export function startCost() {
   const form = /** @type {HTMLFormElement} */ (need(".cost-form"));
@@ -58,7 +58,7 @@ export function startCost() {
     const years = Number(d.get("years"));
     const m = monthly(middle, rate, years);
     need('[data-for="rate"]', pay).textContent = `${rate}%`;
-    need(".pay-month", pay).textContent = `${dollars(m)} a month`;
+    roll(need(".pay-month", pay), `${dollars(m)} a month`);
     need(".pay-total", pay).textContent =
       `${dollars(middle)} borrowed, ${dollars(m * years * 12)} paid back in total`;
   };
@@ -72,7 +72,6 @@ export function startCost() {
       // Without storage the booking simply has no price on it.
     }
   };
-  const shown = { low: 0, high: 0 };
   const show = () => {
     const d = new FormData(form);
     const e = estimate({
@@ -93,15 +92,7 @@ export function startCost() {
       `${Number(d.get("footprint")).toLocaleString("en-US")} sq ft`;
     need(".cost-area").textContent =
       `${e.area.toLocaleString("en-US")} sq ft of roof, ${pitch} in 12 slope (${angle(pitch)}°)`;
-    gsap.to(shown, {
-      low: e.low,
-      high: e.high,
-      duration: 0.5,
-      overwrite: true,
-      onUpdate: () =>
-        (need(".cost-range").textContent =
-          `${dollars(Math.round(shown.low / 100) * 100)} to ${dollars(Math.round(shown.high / 100) * 100)}`),
-    });
+    roll(need(".cost-range"), `${dollars(e.low)} to ${dollars(e.high)}`);
   };
   /** @param {number} v */
   const to = (v) => {
@@ -109,6 +100,7 @@ export function startCost() {
     if (next === pitch) return;
     pitch = next;
     touched = true;
+    tick(5);
     show();
   };
   peak.addEventListener("pointerdown", (e) => {

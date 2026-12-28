@@ -15,3 +15,8 @@
 - **The lead board opens with who to call first.** Leaks, then people nobody has called, then quotes waiting for an answer. Five minutes counts as late.
 - **Proof is left empty and says so.** Reviews, registration and insurance belong to a real client.
 - **Questions for search engines are made from the page's own text** when the site is built, so the two cannot differ.
+- **One picture all the way round shows the top of the roof** (`public/top`). It is six sides of a box and a small program (`src/ui/around.js`), not a live 3D model, so a phone loads about 1 MB and turns it smoothly. The good roof loads only when it is asked for.
+- **January is the same camera again,** so snow and summer line up slate for slate. A hand brushes it away, a button clears all of it.
+- **Every press answers at once:** buttons give, numbers roll, a chalk ring closes round the chosen card, phones that allow it tick. Numbers that change while a slider is held do not roll, because that leaves gaps.
+- **The next page is laid over the last one.** The browser does this itself (`@view-transition` in `src/layout/head.html`). Browsers without it, and people who turn motion off, get a normal page change.
+- **Signing with a finger is for pleasure.** The typed name is what counts.

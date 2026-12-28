@@ -37,3 +37,18 @@ export function near(node, run, margin = "600px") {
   );
   o.observe(node);
 }
+
+/** A chalk ring, drawn by hand round whatever was chosen. @returns {SVGSVGElement} */
+export function ring() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 100 60");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("ring");
+  const p = document.createElementNS(ns, "path");
+
+  p.setAttribute("d", "M56 5C26 1 6 12 5 29s18 26 46 26 45-10 44-27S70 4 40 8");
+  svg.append(p);
+  return svg;
+}

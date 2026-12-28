@@ -55,10 +55,29 @@ const layout = {
   },
 };
 
+/** Asks for the letters early, so a new page does not open in a stand-in font.
+ * Not on the home page: there it would hold the first words back by a tenth of a second. */
+const letters = {
+  name: "letters",
+  transformIndexHtml: {
+    order: /** @type {const} */ ("post"),
+    handler(/** @type {string} */ html, /** @type {any} */ ctx) {
+      const file = Object.keys(ctx.bundle ?? {}).find((n) =>
+        /-latin-(wdth|wght)-normal.*woff2$/.test(n),
+      );
+      if (!file || /^\/?index\.html$/.test(ctx.path)) return html;
+      return html.replace(
+        "</title>",
+        `</title>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="../${file}">`,
+      );
+    },
+  },
+};
+
 // Relative base so the same build works on GitHub Pages and on a domain.
 export default defineConfig({
   base: "./",
-  plugins: [layout],
+  plugins: [layout, letters],
   build: {
     rollupOptions: {
       input: Object.fromEntries(pages.map((p) => [p || "home", resolve(p, "index.html")])),
