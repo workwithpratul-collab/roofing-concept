@@ -11,6 +11,30 @@ const pages = [
     .filter((n) => existsSync(resolve(n, "index.html"))),
 ];
 
+/** Search engines read questions and answers as data. It is made from the page's own text, so the two cannot differ. @param {string} html */
+const faq = (html) => {
+  const plain = (/** @type {string} */ t) =>
+    t
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const list = [
+    ...html.matchAll(
+      /<details class="ask">\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g,
+    ),
+  ].map(([, q, a]) => ({
+    "@type": "Question",
+    name: plain(q),
+    acceptedAnswer: { "@type": "Answer", text: plain(a) },
+  }));
+  if (!list.length) return html;
+  const data = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list };
+  return html.replace(
+    "</head>",
+    () => `<script type="application/ld+json">${JSON.stringify(data)}</script></head>`,
+  );
+};
+
 /** Puts the shared header and footer into every page, so links are in the HTML search engines read. */
 const layout = {
   name: "layout",
@@ -20,7 +44,7 @@ const layout = {
       const here = ctx.path.replace(/index\.html$/, "").replaceAll("/", "");
       const root = here ? "../" : "./";
       const part = (/** @type {string} */ n) => readFileSync(`src/layout/${n}.html`, "utf8");
-      return html
+      return faq(html)
         .replace("<!-- head -->", () => part("head"))
         .replace("<!-- top -->", () => part("top"))
         .replace("<!-- end -->", () => part("end"))

@@ -1,6 +1,6 @@
 // The calculator. The slope is set by dragging the peak of a drawn house.
 import { ROOT } from "../config.js";
-import { angle, dollars, estimate, MATERIALS } from "../domain/estimate.js";
+import { angle, dollars, estimate, MATERIALS, monthly } from "../domain/estimate.js";
 import { all, clamp, el, need } from "./dom.js";
 import { gsap } from "./motion.js";
 
@@ -10,6 +10,7 @@ export function startCost() {
   const peak = need(".gable-peak");
   const box = need(".gable");
   let pitch = 8;
+  let touched = false;
 
   const mats = need(".cost-mats");
   const asked = location.hash.slice(1);
@@ -49,6 +50,28 @@ export function startCost() {
     peak.setAttribute("aria-valuenow", String(pitch));
     peak.setAttribute("aria-valuetext", `${pitch} in 12, ${angle(pitch)} degrees`);
   };
+  const pay = /** @type {HTMLFormElement} */ (need(".pay-form"));
+  let middle = 0;
+  const month = () => {
+    const d = new FormData(pay);
+    const rate = Number(d.get("rate"));
+    const years = Number(d.get("years"));
+    const m = monthly(middle, rate, years);
+    need('[data-for="rate"]', pay).textContent = `${rate}%`;
+    need(".pay-month", pay).textContent = `${dollars(m)} a month`;
+    need(".pay-total", pay).textContent =
+      `${dollars(middle)} borrowed, ${dollars(m * years * 12)} paid back in total`;
+  };
+  pay.addEventListener("input", month);
+  pay.addEventListener("submit", (e) => e.preventDefault());
+  /** The range goes with the visitor to the booking page, so nobody has to ask again. @param {string} text */
+  const keep = (text) => {
+    try {
+      sessionStorage.setItem("lapwing.rough", text);
+    } catch {
+      // Without storage the booking simply has no price on it.
+    }
+  };
   const shown = { low: 0, high: 0 };
   const show = () => {
     const d = new FormData(form);
@@ -60,6 +83,12 @@ export function startCost() {
       pitch,
     });
     draw();
+    middle = Math.round((e.low + e.high) / 2);
+    month();
+    if (touched)
+      keep(
+        `${MATERIALS[/** @type {keyof typeof MATERIALS} */ (d.get("material"))].name}, ${dollars(e.low)} to ${dollars(e.high)}`,
+      );
     need('[data-for="footprint"]').textContent =
       `${Number(d.get("footprint")).toLocaleString("en-US")} sq ft`;
     need(".cost-area").textContent =
@@ -79,6 +108,7 @@ export function startCost() {
     const next = clamp(Math.round(v * 2) / 2, 2, 16);
     if (next === pitch) return;
     pitch = next;
+    touched = true;
     show();
   };
   peak.addEventListener("pointerdown", (e) => {
@@ -102,7 +132,17 @@ export function startCost() {
     e.preventDefault();
     to(pitch + by);
   });
-  all("input", form).forEach((i) => i.addEventListener("input", show));
+  all("input", form).forEach((i) =>
+    i.addEventListener("input", () => {
+      touched = true;
+      show();
+    }),
+  );
   form.addEventListener("submit", (e) => e.preventDefault());
+  need('a[href*="book"]', form).addEventListener("click", () => {
+    touched = true;
+    show();
+  });
   show();
+  if (location.hash === "#pay") need("#pay").scrollIntoView();
 }

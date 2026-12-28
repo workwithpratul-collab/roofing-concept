@@ -7,6 +7,31 @@
       name="description"
       content="A concept website for a roofing company: see how a roof is built, where leaks start, and what a new one costs."
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RoofingContractor",
+        "name": "Lapwing Roofing (concept, not a real company)",
+        "telephone": "+1-860-555-0142",
+        "areaServed": "Alder County, Connecticut (invented for this concept)",
+        "openingHours": "Mo-Fr 07:00-18:00",
+        "priceRange": "$$"
+      }
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="./house/t/slate.webp"
+      media="(max-aspect-ratio: 19/20)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./house/d/slate.webp"
+      media="(min-aspect-ratio: 19/20)"
+      fetchpriority="high"
+    />
     <script>
       try {
         if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -33,13 +58,17 @@
           ></canvas>
           <div class="stage-panel">
             <p class="lead">
-              That is the whole secret of a dry house. We build slate, metal, cedar and shingle
-              roofs across Alder County, and we repair the ones that forgot it.
+              New roofs, repairs and storm damage across Alder County. That overlap is the whole
+              secret of a dry house.
             </p>
             <p class="stage-acts">
               <a class="slate-button" href="./book/"><span>Book a roof check</span></a>
               <a class="line-link" href="tel:+18605550142">(860) 555-0142</a>
             </p>
+            <ul class="stage-facts">
+              <li>Free, with photos</li>
+              <li>A price in writing the same day</li>
+            </ul>
             <p class="note">Concept website for a company that does not exist.</p>
           </div>
           <div class="stage-rain dark">
@@ -149,14 +178,15 @@
           </div>
           <div class="roofs-card" aria-live="polite">
             <p class="roofs-line"></p>
+            <fieldset class="roofs-size">
+              <legend>On a house this size</legend>
+              <div></div>
+            </fieldset>
+            <p class="roofs-total num"></p>
             <dl>
               <div>
                 <dt>Lasts</dt>
                 <dd class="roofs-years"></dd>
-              </div>
-              <div>
-                <dt>US price per sq ft</dt>
-                <dd class="roofs-price num"></dd>
               </div>
               <div>
                 <dt>Weight</dt>
@@ -164,7 +194,7 @@
               </div>
             </dl>
             <p>
-              <a class="line-link roofs-link" href="./cost/">See what it costs on your house</a>
+              <a class="line-link roofs-link" href="./cost/">Measure it for your own house</a>
             </p>
           </div>
         </div>
@@ -182,6 +212,8 @@
         <div class="compare" data-compare data-start="38">
           <img
             src="./work/mill-0.webp"
+            srcset="./work/mill-0-m.webp 1080w, ./work/mill-0.webp 1600w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
             alt="The house after: a new cedar roof with copper valleys"
             width="1600"
             height="1000"
@@ -190,6 +222,8 @@
           <img
             class="compare-old"
             src="./work/mill-1.webp"
+            srcset="./work/mill-1-m.webp 1080w, ./work/mill-1.webp 1600w"
+            sizes="(max-width: 60rem) 92vw, 1600px"
             alt="The same house before: curled shingles with pieces missing"
             width="1600"
             height="1000"
@@ -210,7 +244,7 @@
             <ol class="answer-list">
               <li>
                 <h3>You tell us what you see</h3>
-                <p>Three short questions. No account, no long form.</p>
+                <p>A few taps and a photo if you have one. No account.</p>
               </li>
               <li>
                 <h3>We climb up and take photos</h3>
@@ -218,7 +252,10 @@
               </li>
               <li>
                 <h3>You get one page</h3>
-                <p>What it needs, what it costs, and what happens if you leave it.</p>
+                <p>
+                  What it needs, three prices, and what happens if you leave it.
+                  <a href="./report/">See a sample</a>.
+                </p>
               </li>
             </ol>
             <p class="answer-acts">
@@ -243,6 +280,61 @@
               A simulation. This concept site sends no messages.
             </figcaption>
           </figure>
+        </div>
+      </section>
+      <section class="lap wrap block two" aria-labelledby="ask-title">
+        <div class="stack">
+          <h2 class="mid" id="ask-title">What people ask before they call</h2>
+          <div class="chalked">
+            <h3 class="sub">A real client's proof goes here</h3>
+            <ul>
+              <li>Google rating and three recent reviews</li>
+              <li>State registration number</li>
+              <li>Insurance certificate, one tap to open</li>
+            </ul>
+            <p class="note">
+              Left empty on purpose. This company is invented, so its proof would be too.
+            </p>
+          </div>
+        </div>
+        <div class="asks">
+          <details class="ask">
+            <summary>What does a new roof cost?</summary>
+            <p>
+              A medium two-storey house comes to roughly $7,500 to $15,500 in shingle and $27,500 to
+              $55,500 in slate. <a href="./cost/">The calculator</a> does it for your own size and
+              slope.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Is the roof check really free?</summary>
+            <p>
+              Yes, and you keep the photos whoever you hire. We make our money on the work, not on
+              looking.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Can I pay monthly?</summary>
+            <p>
+              Yes. <a href="./cost/#pay">Try the numbers</a> before you talk to anybody. You see the
+              monthly cost and the total you would pay.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>Will my insurance pay for storm damage?</summary>
+            <p>
+              Often, if the damage came from one storm and you report it in time. We photograph it
+              and price it, and you send that to your insurer. We never promise a free roof.
+              <a href="./storm/">How a claim works</a>.
+            </p>
+          </details>
+          <details class="ask">
+            <summary>How long will you be on my house?</summary>
+            <p>
+              A shingle roof takes a day or two, slate about a week. The house is never left open
+              overnight.
+            </p>
+          </details>
         </div>
       </section>
     </main>

@@ -1,6 +1,7 @@
 // Choosing a roof: the new one is laid over the old, course by course, from the eave to the ridge.
 import { ROOT, shape, still } from "../config.js";
 import { ROOFS } from "../data/words.js";
+import { dollars, HOUSES, quick } from "../domain/estimate.js";
 import { el, near, need, picture } from "./dom.js";
 import { House } from "./house.js";
 import { gsap } from "./motion.js";
@@ -17,11 +18,32 @@ export function startRoofs(root) {
   let now = "slate";
   let turn = 0;
 
+  /** @type {keyof typeof HOUSES} */
+  let size = "medium";
+  const total = () => {
+    const r = quick(size, /** @type {import("../domain/estimate.js").Material} */ (now));
+    need(".roofs-total", root).textContent = `${dollars(r.low)} to ${dollars(r.high)}`;
+  };
+  for (const [id, h] of Object.entries(HOUSES)) {
+    const l = el("label");
+    const i = el("input");
+    i.type = "radio";
+    i.name = "size";
+    i.value = id;
+    i.checked = id === size;
+    l.append(i, el("span", "", h.name));
+    need(".roofs-size div", root).append(l);
+    i.addEventListener("change", () => {
+      size = /** @type {keyof typeof HOUSES} */ (id);
+      total();
+    });
+  }
+
   const facts = (/** @type {string} */ id) => {
     const r = ROOFS.find((x) => x.id === id) ?? ROOFS[0];
     need(".roofs-line", root).textContent = r.line;
     need(".roofs-years", root).textContent = r.years;
-    need(".roofs-price", root).textContent = r.price;
+    total();
     need(".roofs-weight", root).textContent = r.weight;
     link.href = `${ROOT}cost/#${r.id}`;
   };

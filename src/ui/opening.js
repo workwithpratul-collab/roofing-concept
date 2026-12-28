@@ -119,14 +119,16 @@ export async function open(root, scene) {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
   };
 
+  // Phones get a shorter one: people there are more often in a hurry.
+  const quick = W < 740;
   // 1. The mark, alone. 2. Slates laid from the eave up.
   await gsap.fromTo(
     mark,
     { scale: 0.6, autoAlpha: 0, y: 20 },
-    { scale: 1, autoAlpha: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" },
+    { scale: 1, autoAlpha: 1, y: 0, duration: quick ? 0.35 : 0.55, ease: "back.out(1.8)" },
   );
-  gsap.to(mark, { color: "#f6f8f6", duration: 0.35, delay: 0.42 });
-  await gsap.to(t, { a: 1.3, duration: 1.25, ease: "none", onUpdate: draw });
+  gsap.to(mark, { color: "#f6f8f6", duration: 0.35, delay: quick ? 0.25 : 0.42 });
+  await gsap.to(t, { a: 1.3, duration: quick ? 0.95 : 1.25, ease: "none", onUpdate: draw });
   const picture = await Promise.race([scene, new Promise((ok) => setTimeout(ok, 6000, null))]);
   if (picture) {
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());

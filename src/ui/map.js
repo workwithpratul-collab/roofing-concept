@@ -86,6 +86,7 @@ export function startMap() {
   for (const t of TOWNS) {
     const b = el("button", t === yard ? "yard" : "");
     b.type = "button";
+    b.dataset.town = t.name;
     b.style.left = `${t.x}%`;
     b.style.top = `${t.y}%`;
     if (t.x > 70) b.classList.add("left");

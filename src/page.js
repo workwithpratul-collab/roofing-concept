@@ -12,3 +12,4 @@ if (at === "storm") import("./ui/windy.js").then((m) => m.startWind(need("#wind"
 if (at === "cost") import("./ui/cost.js").then((m) => m.startCost());
 if (at === "areas") import("./ui/map.js").then((m) => m.startMap());
 if (at === "book") import("./ui/book.js").then((m) => m.startBook());
+if (at === "report") import("./ui/report.js").then((m) => m.startReport());

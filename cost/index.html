@@ -72,6 +72,36 @@
           </p>
         </form>
       </section>
+      <section class="lap wrap block two pay" id="pay" aria-labelledby="pay-title">
+        <div class="stack">
+          <h2 class="mid" id="pay-title">Or pay by the month</h2>
+          <p>
+            Based on the middle of your range above. Move the rate to whatever a lender offers you.
+          </p>
+        </div>
+        <form class="pay-form" aria-label="Monthly payment">
+          <output class="pay-out" aria-live="polite"
+            ><span class="pay-month num"></span><span class="pay-total"></span
+          ></output>
+          <fieldset>
+            <legend class="legend">Over</legend>
+            <div class="picks three">
+              <label><input type="radio" name="years" value="5" /><span>5 years</span></label
+              ><label
+                ><input type="radio" name="years" value="10" checked /><span>10 years</span></label
+              ><label><input type="radio" name="years" value="15" /><span>15 years</span></label>
+            </div>
+          </fieldset>
+          <label class="slide"
+            ><span>Yearly rate <output class="num" data-for="rate"></output></span
+            ><input name="rate" type="range" min="0" max="18" step="0.5" value="9"
+          /></label>
+          <p class="note">
+            Plain arithmetic, not an offer of credit. A real client names their lender here, with
+            the terms the law asks for.
+          </p>
+        </form>
+      </section>
       <section class="lap wrap block two">
         <h2 class="mid">Why two quotes for the same roof can be $9,000 apart</h2>
         <ul class="rows">

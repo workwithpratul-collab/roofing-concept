@@ -228,3 +228,173 @@ dialog.lead[open] {
     grid-template-columns: 1fr;
   }
 }
+
+.desk-now {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  margin-bottom: 2.6rem;
+}
+.first {
+  background: var(--slate);
+  color: var(--on-dark);
+  padding: 1.3rem 1.5rem 0.6rem;
+  clip-path: var(--cut);
+}
+.first li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #ffffff2b;
+  padding: 0.7rem 0;
+}
+.first-list {
+  margin-top: 0.8rem;
+}
+.first .none {
+  color: var(--on-dark-2);
+}
+.first li div {
+  display: grid;
+  line-height: 1.35;
+}
+.first li strong {
+  font-weight: 560;
+  font-size: 1.1rem;
+}
+.first li span {
+  color: var(--on-dark-2);
+}
+.first .slate-button {
+  background: var(--white);
+  color: var(--ink);
+  min-width: 6.4rem;
+}
+.first .slate-button.red {
+  background: var(--chalk);
+  color: var(--white);
+}
+.first .slate-button span {
+  color: inherit;
+}
+.first .slate-button:hover {
+  color: var(--white);
+}
+.from-list {
+  margin-top: 0.8rem;
+}
+.from-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0 0.8rem;
+}
+.from-row strong {
+  font-weight: 560;
+}
+.from-row span {
+  color: var(--ink-2);
+  text-align: right;
+}
+.from-row i {
+  grid-column: 1 / -1;
+  display: flex;
+  height: 6px;
+  background: var(--paper-2);
+}
+.from-row b {
+  background: var(--chalk);
+}
+.from-row s {
+  background: var(--ink-2);
+}
+.clock {
+  justify-self: start;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.55rem 0.15rem;
+  background: var(--paper-2);
+  font-size: 0.93rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.clock.late {
+  background: var(--chalk);
+  color: var(--white);
+}
+.desk-why {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.lead-facts div {
+  display: grid;
+  grid-template-columns: 7.4rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.45rem 0;
+  line-height: 1.4;
+}
+.lead-facts dt {
+  color: var(--ink-2);
+}
+.lead-facts dd {
+  font-weight: 520;
+  overflow-wrap: anywhere;
+}
+.lead-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.lead-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.lead-quick {
+  display: grid;
+  gap: 0.5rem;
+}
+.lead-quick h3 {
+  font-size: 1.05rem;
+}
+.lead-quick button {
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.9rem;
+  min-height: 2.75rem;
+  line-height: 1.4;
+}
+.lead-quick button:hover {
+  border-color: var(--ink);
+}
+@media (max-width: 60rem) {
+  .desk-now {
+    grid-template-columns: 1fr;
+  }
+  /* Four columns side by side, swiped like pages, instead of one endless list. */
+  .board {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    scroll-padding-inline: var(--gut);
+  }
+  .col {
+    flex: 0 0 min(84%, 22rem);
+    scroll-snap-align: start;
+  }
+}
+.first .slate-button {
+  white-space: nowrap;
+}
+[data-at="desk"] .reach {
+  display: none;
+}

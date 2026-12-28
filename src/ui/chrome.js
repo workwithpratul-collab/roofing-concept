@@ -17,7 +17,13 @@ export function startPage() {
       top.classList.toggle("away", y > last && y > 300 && !menu.classList.contains("open"));
       last = y;
     }
-    top.classList.toggle("solid", y > (document.body.dataset.hero ? innerHeight * 3.4 : 20));
+    top.classList.toggle(
+      "solid",
+      y >
+        (document.body.dataset.hero
+          ? innerHeight * (innerWidth / innerHeight < 0.95 ? 1.9 : 3.4)
+          : 20),
+    );
     reach.classList.toggle(
       "on",
       y > innerHeight * 0.6 && y < document.body.scrollHeight - innerHeight * 1.6,

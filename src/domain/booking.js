@@ -8,13 +8,15 @@ export const NEEDS = /** @type {const} */ ({
 });
 /** @typedef {keyof typeof NEEDS} Need */
 
-/** Working days on offer, starting tomorrow. @param {Date} from @param {number} [count] */
+const HOLIDAYS = ["0-1", "6-4", "11-25"];
+/** Working days on offer, starting tomorrow, without the fixed US holidays. @param {Date} from @param {number} [count] */
 export function openDays(from, count = 5) {
   const days = [];
   const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
   while (days.length < count) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
+    const off = [0, 6].includes(d.getDay()) || HOLIDAYS.includes(`${d.getMonth()}-${d.getDate()}`);
+    if (!off) days.push(new Date(d));
   }
   return days;
 }
@@ -35,4 +37,50 @@ export function problems(v) {
   if (!phone(v.phone)) out.phone = "That number needs 10 digits, like (860) 555-0142.";
   if (v.town.trim().length < 2) out.town = "Tell us the street and town.";
   return out;
+}
+
+/** Which questions each problem needs. A leak skips to the phone number: water does not wait for a form. */
+export const PATHS = /** @type {const} */ ({
+  leak: ["need", "who"],
+  storm: ["need", "roof", "photos", "who", "day"],
+  old: ["need", "roof", "photos", "who", "day"],
+  new: ["need", "roof", "photos", "who", "day"],
+});
+/** @typedef {typeof PATHS["storm"][number]} Step */
+
+export const ROOF_NOW = /** @type {const} */ ({
+  shingle: "Shingle",
+  slate: "Slate",
+  cedar: "Cedar",
+  seam: "Metal",
+  unsure: "Not sure",
+});
+
+/** The first and last hour of an arrival window like "8 to 11" or "12 to 3". @param {string} slot */
+export function hours(slot) {
+  const [a, b] = slot.split(" to ").map(Number);
+  return { from: a, to: b <= a ? b + 12 : b };
+}
+
+/** A calendar file for the visit. Times are local to the house, so no time zone is written. @param {Date} day @param {string} slot @param {string} place */
+export function calendar(day, slot, place) {
+  const two = (/** @type {number} */ n) => String(n).padStart(2, "0");
+  const at = (/** @type {number} */ h) =>
+    `${day.getFullYear()}${two(day.getMonth() + 1)}${two(day.getDate())}T${two(h)}0000`;
+  const { from, to } = hours(slot);
+  const safe = place.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\s+/g, " ");
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Lapwing Roofing concept//EN",
+    "BEGIN:VEVENT",
+    `UID:${at(from)}-roof-check@lapwing.example`,
+    `DTSTAMP:${at(from)}`,
+    `DTSTART:${at(from)}`,
+    `DTEND:${at(to)}`,
+    "SUMMARY:Roof check with Lapwing Roofing (concept)",
+    `LOCATION:${safe}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
 }

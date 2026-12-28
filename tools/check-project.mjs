@@ -41,7 +41,7 @@ const budgets = [
   ["public/house/d", 6 * MB],
   ["public/house/t", 4 * MB],
   ["public/build/l", 7 * MB],
-  ["public/build/s", 3 * MB],
+  ["public/build/p", 6 * MB],
   ["public/dive", 12 * MB],
   ["public", 45 * MB],
 ];

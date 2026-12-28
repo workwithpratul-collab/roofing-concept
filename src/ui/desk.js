@@ -1,10 +1,22 @@
 // The lead board: four columns, cards that move by drag or button, and a missed call that answers itself.
 import { showPhone } from "../domain/booking.js";
 import { dollars } from "../domain/estimate.js";
-import { ago, move, nextStep, STAGE_NAMES, STAGES, textFor } from "../domain/leads.js";
+import {
+  ago,
+  bySource,
+  move,
+  nextStep,
+  replies,
+  STAGE_NAMES,
+  STAGES,
+  summary,
+  textFor,
+  today,
+  waiting,
+} from "../domain/leads.js";
 import { clearLeads, readLeads, saveLeads } from "../data/store.js";
 import { all, el, need } from "./dom.js";
-import { still } from "../config.js";
+import { ROOT, still } from "../config.js";
 
 /** @typedef {import("../domain/leads.js").Lead} Lead */
 const pause = (/** @type {number} */ ms) =>
@@ -96,7 +108,61 @@ export function startDesk() {
     const wait = leads.filter((l) => l.stage === "new").length;
     need(".desk-sum").textContent =
       `${wait === 1 ? "1 person is" : `${wait} people are`} waiting for a call. ${dollars(open)} in quotes is open, ${dollars(won)} is won.`;
+    first(now);
+    from();
     fresh = null;
+  }
+
+  /** The morning list: who to ring, in order. @param {number} now */
+  function first(now) {
+    const list = need(".first-list");
+    const jobs = today(leads, now);
+    list.replaceChildren(
+      ...jobs.map(({ lead, why, act }) => {
+        const li = el("li");
+        const words = el("div");
+        words.append(el("strong", "", lead.name), el("span", "", why));
+        const w = waiting(lead, now);
+        const b = el("button", `slate-button small${w?.late ? " red" : ""}`);
+        b.type = "button";
+        b.append(el("span", "", act));
+        b.setAttribute("aria-label", `${act}: ${lead.name}`);
+        b.addEventListener("click", () => openLead(lead.id));
+        li.append(words, b);
+        return li;
+      }),
+    );
+    if (!jobs.length) list.append(el("li", "none", "Nobody is waiting. Good morning."));
+  }
+  /** Which way of finding you brings the money in. */
+  function from() {
+    const rows = bySource(leads);
+    const most = Math.max(1, ...rows.map((r) => r.won + r.open));
+    need(".from-list").replaceChildren(
+      ...rows.map((r) => {
+        const p = el("div", "from-row");
+        const bar = el("i");
+        bar.setAttribute("aria-hidden", "true");
+        const won = el("b");
+        won.style.width = `${(r.won / most) * 100}%`;
+        const open = el("s");
+        open.style.width = `${(r.open / most) * 100}%`;
+        bar.append(won, open);
+        const money = [r.won && `${dollars(r.won)} won`, r.open && `${dollars(r.open)} quoted`]
+          .filter(Boolean)
+          .join(", ");
+        p.append(
+          el("strong", "", r.name),
+          el(
+            "span",
+            "num",
+            money || `${r.leads} ${r.leads === 1 ? "lead" : "leads"}, no price yet`,
+          ),
+          bar,
+        );
+        return p;
+      }),
+    );
   }
 
   /** @param {Lead} l @param {number} now */
@@ -108,7 +174,10 @@ export function startDesk() {
       dragged = l.id;
       li.classList.add("lifted");
     });
-    li.addEventListener("dragend", () => li.classList.remove("lifted"));
+    li.addEventListener("dragend", () => {
+      dragged = null;
+      li.classList.remove("lifted");
+    });
     const b = el("button", "card-open");
     b.type = "button";
     b.append(
@@ -116,6 +185,11 @@ export function startDesk() {
       el("span", "", l.need),
       el("span", "card-meta", `${l.town}. ${l.source}, ${ago(l.at, now)}.`),
     );
+    const w = waiting(l, now);
+    if (w) {
+      const long = w.minutes < 90 ? `${w.minutes} min` : `${Math.round(w.minutes / 60)} hours`;
+      b.append(el("span", `clock${w.late ? " late" : ""}`, `Waiting ${long}`));
+    }
     if (l.value) b.append(el("span", "card-value num", dollars(l.value)));
     b.addEventListener("click", () => openLead(l.id));
     const next = el("p", "card-next", nextStep(l));
@@ -149,8 +223,57 @@ export function startDesk() {
     x.addEventListener("click", () => dialog.close());
     const top = el("div", "lead-top");
     top.append(h, x);
-    box.append(top, el("p", "", `${l.need}. ${l.town}. ${showPhone(l.phone)}.`));
-    if (l.slot) box.append(el("p", "", `Asked for ${l.slot}.`));
+    const facts = el("dl", "lead-facts");
+    for (const [k, v] of [
+      ["Phone", showPhone(l.phone)],
+      ["Where", l.town],
+      ["Problem", l.need],
+      ["Roof now", l.roof],
+      ["Said", l.said],
+      ["Price they saw", l.rough],
+      ["Visit", l.slot],
+      ["Prefers", l.prefers],
+      ["Came from", l.source],
+    ]) {
+      if (!v) continue;
+      const row = el("div");
+      row.append(el("dt", "", String(k)), el("dd", "", v));
+      facts.append(row);
+    }
+    box.append(top, facts);
+    if (l.photos?.length) {
+      const pics = el("div", "lead-photos");
+      l.photos.forEach((src, n) => {
+        if (!src.startsWith("data:image/jpeg")) return;
+        const i = el("img");
+        i.src = src;
+        i.alt = `Photo ${n + 1} from ${l.name}`;
+        pics.append(i);
+      });
+      box.append(pics);
+    }
+    const acts = el("p", "answer-acts");
+    const copy = el("button", "slate-button small");
+    copy.type = "button";
+    const said = el("span", "", "Copy for the roofer");
+    copy.append(said);
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summary(l, showPhone(l.phone)));
+        said.textContent = "Copied";
+      } catch {
+        said.textContent = "Copying is blocked here";
+      }
+    });
+    const rep = el(
+      "a",
+      "line-link",
+      l.stage === "won" ? "Open the signed report" : "Open the report",
+    );
+    rep.href = `${ROOT}report/#${encodeURIComponent(l.id)}`;
+    acts.append(copy);
+    if (l.stage === "quoted" || l.stage === "won") acts.append(rep);
+    box.append(acts);
     const chat = el("div", "lead-chat");
     for (const n of l.notes) {
       const p = el("p", `bubble ${n.from === "us" ? "them" : "us"}`, n.text);
@@ -159,12 +282,30 @@ export function startDesk() {
         el(
           "span",
           `when ${n.from}`,
-          `${n.from === "us" ? "Sent by itself" : l.name.replace("Sample: ", "")}, ${ago(n.at, Date.now())}`,
+          `${n.from === "us" ? "Lapwing" : l.name.replace("Sample: ", "")}, ${ago(n.at, Date.now())}`,
         ),
       );
     }
-    box.append(chat, el("p", "note", `Next: ${nextStep(l)}`));
-    dialog.showModal();
+    box.append(chat);
+    const quick = el("div", "lead-quick");
+    quick.append(el("h3", "", "Answer with one tap"));
+    for (const t of replies(l)) {
+      const q = el("button", "", t);
+      q.type = "button";
+      q.addEventListener("click", () => {
+        const cur = leads.find((y) => y.id === id) ?? l;
+        swap(cur, { ...cur, notes: [...cur.notes, { from: "us", text: t, at: Date.now() }] });
+        draw();
+        openLead(id);
+      });
+      quick.append(q);
+    }
+    box.append(
+      quick,
+      el("p", "note", `Next by itself: ${nextStep(l)} In this demo nothing is sent.`),
+    );
+    if (!dialog.open) dialog.showModal();
+    else x.focus();
   }
   dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
 
@@ -223,4 +364,9 @@ export function startDesk() {
     draw();
   });
   draw();
+  // The clocks on waiting leads tick over once a minute, unless someone is reading a card.
+  setInterval(
+    () => !dialog.open && !dragged && !board.contains(document.activeElement) && draw(),
+    60e3,
+  );
 }

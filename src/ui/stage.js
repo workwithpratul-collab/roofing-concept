@@ -1,4 +1,4 @@
-// The house on the home page: it opens, a storm is pulled across it, and four weak spots can be visited.
+// The house on the home page: it opens, a storm comes in over it, and four weak spots can be visited.
 import { ROOT, shape, still } from "../config.js";
 import spots from "../data/spots.json";
 import { all, clamp, need, picture } from "./dom.js";
@@ -105,12 +105,37 @@ export function startStage() {
     spotWords.inert = !on || open;
     for (const r of rings) r.tabIndex = on && !open ? 0 : -1;
   };
-  const trigger = ScrollTrigger.create({
-    trigger: root,
-    start: "top top",
-    end: "bottom bottom",
-    onUpdate: (t) => show(t.progress),
-  });
+  let at = 0;
+  if (s === "d")
+    ScrollTrigger.create({
+      trigger: root,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (t) => show((at = t.progress)),
+    });
+  else {
+    // On a phone one swipe is enough. The storm then comes in by itself, and leaves if you go back.
+    const v = { p: 0 };
+    let storm = false;
+    ScrollTrigger.create({
+      trigger: root,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (t) => {
+        const next = t.progress > (storm ? 0.25 : 0.4);
+        if (next === storm) return;
+        storm = next;
+        root.classList.toggle("stormy", storm);
+        gsap.to(v, {
+          p: storm ? 0.8 : 0,
+          duration: still ? 0 : storm ? 2.2 : 0.9,
+          ease: storm ? "power1.inOut" : "power2.out",
+          overwrite: true,
+          onUpdate: () => show((at = v.p)),
+        });
+      },
+    });
+  }
   show(0);
 
   const place = () => {
@@ -243,7 +268,7 @@ export function startStage() {
         onUpdate: () => house?.set({}),
         onComplete: () => house?.set({ splitOn: 0 }),
       });
-    show(trigger.progress);
+    show(at);
     from?.focus({ preventScroll: true });
   }
   for (const r of all("[data-spot]", root))

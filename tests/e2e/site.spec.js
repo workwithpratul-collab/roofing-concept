@@ -13,6 +13,7 @@ const PAGES = [
   "about/",
   "book/",
   "desk/",
+  "report/",
 ];
 
 /** @param {import("@playwright/test").Page} page @param {string} url */
@@ -88,6 +89,9 @@ test("another roof is laid on the house, with its own facts", async ({ page }) =
   await through(page, "#roofs", 0);
   await page.getByRole("radio", { name: "Standing seam" }).check({ force: true });
   await expect(page.locator(".roofs-years")).toHaveText("40 to 60 years");
+  const price = await page.locator(".roofs-total").textContent();
+  await page.getByRole("radio", { name: "Large" }).check({ force: true });
+  await expect(page.locator(".roofs-total")).not.toHaveText(String(price));
   await expect(page.locator(".roofs-link")).toHaveAttribute("href", /cost\/#seam$/);
 });
 
@@ -104,26 +108,110 @@ test("the calculator follows the slope and the material", async ({ page }) => {
   await expect(out).toContainText("$11,000");
 });
 
-test("a booking reaches the lead board", async ({ page }) => {
+const PIXEL = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+test("a booking with a photo reaches the lead board", async ({ page }) => {
   await visit(page, "book/");
-  await page.locator(".book-needs label").first().click();
+  await page.locator(".book-needs label", { hasText: "It is getting old" }).click();
+  await page.locator(".book-roofs label", { hasText: "Slate" }).click();
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({ name: "roof.png", mimeType: "image/png", buffer: PIXEL });
+  await expect(page.getByAltText("Your photo 1")).toBeVisible();
+  await page.getByLabel("In your own words").fill("A slate slid into the gutter");
+  await page.getByRole("button", { name: "Carry on" }).click();
+  await expect(page.locator(".chips")).toContainText("Slate");
   await page.getByRole("button", { name: "Choose a day" }).click();
   await expect(page.locator("#e-town")).not.toBeEmpty();
-  await expect(page.getByLabel("Street and town")).toBeFocused();
+  await expect(page.getByLabel("Your name")).toBeFocused();
   await page.getByLabel("Street and town").fill("12 Mill Lane, Alder Falls");
   await page.getByLabel("Your name").fill("Test Person");
   await page.getByLabel("Mobile number").fill("(860) 555-0177");
+  // Going back and forward keeps every answer.
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByLabel("In your own words")).toHaveValue("A slate slid into the gutter");
+  await page.getByRole("button", { name: "Carry on" }).click();
   await page.getByRole("button", { name: "Choose a day" }).click();
   await page.locator(".days-grid button").first().click();
   await expect(page.getByRole("heading", { name: /See you/ })).toBeFocused();
   await expect(page.locator(".phone-chat")).toContainText("Hi Test");
-  await page.getByRole("link", { name: "See it arrive on the lead board" }).click();
+  await expect(page.getByRole("link", { name: "Add it to my calendar" })).toHaveAttribute(
+    "href",
+    /^blob:/,
+  );
+  await page.getByRole("link", { name: "See this booking arrive on the lead board" }).click();
   const card = page.locator(".card", { hasText: "Test Person" });
-  await expect(card).toContainText("It is leaking now");
+  await expect(card).toContainText("It is getting old");
+  await card.locator(".card-open").click();
+  const lead = page.getByRole("dialog");
+  await expect(lead).toContainText("A slate slid into the gutter");
+  await expect(lead.getByAltText(/Photo 1 from/)).toBeVisible();
+  await lead.getByRole("button", { name: /is now a good time to talk/ }).click();
+  await expect(lead.locator(".lead-chat")).toContainText("is now a good time to talk");
+  await lead.getByRole("button", { name: "Close" }).click();
   await card.getByRole("button", { name: /Move to check booked/ }).click();
   await expect(
     page.locator('[data-stage="booked"] .card', { hasText: "Test Person" }),
   ).toBeVisible();
+});
+
+test("a leak skips the questions and can be done by keyboard", async ({ page }) => {
+  await visit(page, "book/");
+  const leak = page.getByRole("radio", { name: "It is leaking now" });
+  await leak.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: "Call (860) 555-0142" })).toBeVisible();
+  await page.getByLabel("Street and town").fill("12 Mill Lane");
+  await page.getByLabel("Your name").fill("Wet Person");
+  await page.getByLabel("Mobile number").fill("8605550177");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "We are calling you now" })).toBeFocused();
+  await page.goto("/desk/");
+  await expect(page.locator(".first-list li").first()).toContainText(/Water is coming in/);
+});
+
+test("the price from the calculator travels to the booking", async ({ page }) => {
+  await visit(page, "cost/");
+  await expect(page.locator(".pay-month")).toContainText("a month");
+  await page.getByRole("link", { name: "Get the exact number" }).click();
+  await page.locator(".book-roofs label", { hasText: "Not sure" }).click();
+  await page.getByRole("button", { name: "Carry on" }).click();
+  await expect(page.locator(".chips")).toContainText("Natural slate, $32,000 to $64,000");
+});
+
+test("a report can be approved, and the office sees it won", async ({ page }) => {
+  await visit(page, "desk/");
+  await page.goto("/report/#s3");
+  await expect(page.locator(".rep-who")).toContainText("Marguerite");
+  await page.locator(".deals label", { hasText: "Stop the leak" }).click();
+  await expect(page.locator(".sign-sum")).toContainText("$4,250");
+  await page.getByRole("button", { name: "Approve this work" }).click();
+  await expect(page.locator("#e-sign")).not.toBeEmpty();
+  await page.getByLabel("Type your full name to approve").fill("Marguerite Sample");
+  await page.getByRole("button", { name: "Approve this work" }).click();
+  await expect(page.getByRole("heading", { name: /^Approved/ })).toBeFocused();
+  await page.goto("/desk/");
+  await expect(page.locator('[data-stage="won"]')).toContainText("Marguerite");
+});
+
+test("on a phone the layers move by tapping, and the page is short", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a wide screen keeps the scroll scene");
+  await visit(page, "");
+  await page.waitForTimeout(800);
+  const build = page.locator("#build");
+  expect((await build.boundingBox())?.height).toBeLessThan(900);
+  const step = build.locator(".build-steps .on strong");
+  await expect(step).toHaveText("Rafters");
+  await build.getByRole("button", { name: "Next: boards" }).click();
+  await expect(step).toHaveText("Boards");
+  await build.getByRole("button", { name: "Slates" }).click();
+  await expect(step).toHaveText("Slates");
+  await expect(build.getByRole("button", { name: "Watch it again" })).toBeVisible();
+  const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+  expect(screens).toBeLessThan(11);
 });
 
 test("a missed call answers itself", async ({ page }) => {
@@ -172,4 +260,16 @@ test("without WebGL the house, the storm and a weak spot still show", async ({ p
   await expect(page.getByRole("heading", { name: "The vent pipe" })).toBeVisible();
   await page.goto("/storm/");
   await expect(page.locator(".wind-name")).toHaveText("Gale");
+});
+
+test("words and the button do not wait for the opening, and scrolling skips it", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  if (isMobile)
+    await expect(page.locator(".stage-acts .slate-button")).toBeInViewport({ timeout: 2000 });
+  await page.evaluate(() => scrollTo(0, 200));
+  await expect(page.locator(".opening")).toHaveCount(0, { timeout: 2000 });
+  await expect(page.locator("html")).toHaveClass(/shown/);
 });

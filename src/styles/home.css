@@ -420,8 +420,80 @@ html:not(.shown) .top {
   line-height: 1.38;
   font-weight: 480;
 }
+.roofs-size {
+  border: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.roofs-size legend {
+  padding: 0;
+  color: var(--on-dark-2);
+}
+.roofs-size div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.4rem;
+  border: 1px solid #ffffff4d;
+}
+.roofs-size label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-weight: 540;
+  cursor: pointer;
+}
+.roofs-size label + label {
+  border-left: 1px solid #ffffff4d;
+}
+.roofs-size input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.roofs-size label:has(:checked) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.roofs-size label:has(:focus-visible) {
+  outline: 3px solid var(--chalk-lit);
+}
+.roofs-total {
+  font-size: 1.7rem;
+  font-weight: 560;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-top: 0.8rem;
+}
+.stage-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin-top: 0.9rem;
+  font-weight: 540;
+}
+.stage-facts li {
+  padding-left: 1.2rem;
+  position: relative;
+}
+.stage-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.72rem;
+  height: 0.36rem;
+  border: solid var(--chalk);
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
 .roofs-card dl {
-  margin: 1rem 0 0.4rem;
+  margin: 0.8rem 0 0.4rem;
 }
 .roofs-card dl div {
   display: flex;
@@ -481,11 +553,7 @@ html:not(.shown) .top {
   font-stretch: 106%;
   margin-bottom: 0.35rem;
 }
-.answer-acts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 1.8rem;
-  align-items: center;
+.answer-words .answer-acts {
   margin-top: 2rem;
 }
 
@@ -503,16 +571,28 @@ html:not(.shown) .top {
     gap: 1.2rem;
     align-content: space-between;
     align-items: start;
-    padding-bottom: 5rem;
-    min-height: 100svh;
+    padding: 3.2rem 0 0;
+    min-height: 0;
+  }
+  .roofs-words {
+    padding-inline: var(--gut);
+  }
+  /* The house keeps a clear window of its own between the names and the price. */
+  .roofs canvas,
+  .roofs-flat {
+    height: 36rem;
+    inset: 0 0 auto;
   }
   .roofs-in::before {
-    background: linear-gradient(#131c1de0, #131c1d66 38%, transparent 55%);
+    background: linear-gradient(#131c1de6, #131c1d99 9rem, transparent 17rem);
   }
   .roofs-card {
     justify-self: stretch;
     width: auto;
-    padding: 1.1rem 1.2rem 0.5rem;
+    margin-top: 17.6rem;
+    padding: 1.3rem var(--gut) 1.6rem;
+    background: var(--slate);
+    clip-path: none;
   }
   .roofs-line {
     font-size: 1.08rem;
@@ -523,6 +603,14 @@ html:not(.shown) .top {
 }
 [data-shape="t"] .sky:not(.sky-storm) {
   background-image: url("/house/t/sky.webp");
+}
+.stage[data-shape="t"] {
+  height: 210vh;
+  height: 210svh;
+}
+[data-shape="t"] .stage-rain,
+[data-shape="t"] .stage-skip {
+  display: none;
 }
 [data-shape="t"] .stage-title {
   font-size: min(12.6vw, 9.6vh);
@@ -595,8 +683,9 @@ html:not(.shown) .top {
     gap: 0 1.6rem;
   }
   .roofs-names label {
-    font-size: clamp(1.45rem, 6vw, 2.4rem);
+    font-size: clamp(1.25rem, 5.5vw, 2.4rem);
     line-height: 1.2;
+    white-space: nowrap;
     display: flex;
     align-items: center;
   }
@@ -627,4 +716,78 @@ html:not(.shown) .top {
 }
 .flat-good {
   clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+/* On a phone the words and the button are there from the first moment. The slates only cover the picture above them. */
+@media (max-width: 46rem) {
+  .opening {
+    clip-path: inset(0 0 var(--panel, 18rem) 0);
+  }
+  .opening-mark {
+    translate: 0 calc(var(--panel, 18rem) / -2);
+  }
+  .stage-panel {
+    translate: 0 0;
+  }
+}
+
+/* Small and short screens */
+@media (max-width: 22.5rem) {
+  .roofs-names label {
+    font-size: 1.1rem;
+  }
+  .roofs-names {
+    gap: 0 1.1rem;
+  }
+  .spot {
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: -1.7rem;
+  }
+  .spot span {
+    font-size: 0.92rem;
+    padding-inline: 0.45rem;
+  }
+}
+@media (max-width: 46rem) and (max-height: 43rem) {
+  .stage-facts {
+    display: none;
+  }
+  .stage-acts {
+    gap: 0.4rem 1.1rem;
+  }
+  .stage-acts .slate-button {
+    padding-inline: 1.1rem;
+  }
+}
+/* A phone on its side: words on one half, house on the other. */
+@media (max-height: 30rem) and (min-aspect-ratio: 1.3) {
+  .stage-panel {
+    width: 47%;
+    padding: 0.8rem 1.6rem 0.8rem var(--gut);
+  }
+  .stage-panel .lead {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .stage-facts,
+  .stage-panel .note {
+    display: none;
+  }
+  .stage-title {
+    top: 4.2rem;
+    right: auto;
+    text-align: left;
+    font-size: min(4.3vw, 10vh);
+  }
+  .stage-spots {
+    max-width: 40%;
+    top: 4.6rem;
+  }
+}
+@media (max-width: 46rem) {
+  .stage-rain,
+  .stage-spots {
+    right: var(--gut);
+  }
 }

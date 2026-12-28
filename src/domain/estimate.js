@@ -41,3 +41,20 @@ export const angle = (pitch) => Math.round((Math.atan(pitch / 12) * 180) / Math.
 
 /** @param {number} n */
 export const dollars = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
+
+/** Three everyday houses, for people who do not want to measure anything. */
+export const HOUSES = /** @type {const} */ ({
+  small: { name: "Small", footprint: 900, storeys: 1 },
+  medium: { name: "Medium", footprint: 1300, storeys: 2 },
+  large: { name: "Large", footprint: 2000, storeys: 2 },
+});
+/** A price range from the house size alone. @param {keyof typeof HOUSES} size @param {Material} material */
+export const quick = (size, material) =>
+  estimate({ ...HOUSES[size], pitch: 8, material, layers: 1 });
+
+/** One month of a plain fixed-rate loan. @param {number} amount @param {number} rate yearly percent @param {number} years */
+export function monthly(amount, rate, years) {
+  const r = rate / 1200;
+  const n = years * 12;
+  return r === 0 ? amount / n : (amount * r) / (1 - (1 + r) ** -n);
+}

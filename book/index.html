@@ -5,7 +5,7 @@
     <title>Book a roof check | Lapwing Roofing (concept)</title>
     <meta
       name="description"
-      content="Three short questions, then pick a day. A roofer comes and sends you photos."
+      content="A few taps, then pick a day. A roofer comes and sends you photos of everything he finds."
     />
   </head>
   <body data-at="book">
@@ -14,19 +14,50 @@
       <section class="book">
         <div class="book-main">
           <h1 class="mid">Book a roof check</h1>
-          <chalk-line></chalk-line>
+          <p class="book-sub">Free, about 40 minutes, and you do not have to be home.</p>
           <form novalidate>
-            <fieldset class="step" data-step="1">
+            <div class="book-bar" aria-hidden="true"><i></i></div>
+            <p class="book-at" aria-live="polite"></p>
+            <fieldset class="step" data-step="need">
               <legend class="sub" tabindex="-1">What is going on up there?</legend>
-              <div class="picks book-needs"></div>
+              <div class="tiles book-needs"></div>
             </fieldset>
-            <fieldset class="step" data-step="2" hidden>
-              <legend class="sub" tabindex="-1">Where is it, and who are you?</legend>
+            <fieldset class="step" data-step="roof" hidden>
+              <legend class="sub" tabindex="-1">What is on the roof now?</legend>
+              <div class="tiles small book-roofs"></div>
+            </fieldset>
+            <fieldset class="step" data-step="photos" hidden>
+              <legend class="sub" tabindex="-1">Anything we should see first?</legend>
+              <p>
+                A photo from the ground or of a stain inside helps us bring the right things. Please
+                do not climb for it.
+              </p>
+              <label class="drop"
+                ><input type="file" name="photos" accept="image/*" multiple /><span
+                  >Add photos</span
+                ></label
+              >
+              <ul class="shots" aria-label="Your photos"></ul>
               <div class="field">
-                <label for="b-town">Street and town</label
-                ><input id="b-town" name="town" autocomplete="street-address" />
-                <p class="oops" id="e-town"></p>
+                <label for="b-said">In your own words <span class="soft">(optional)</span></label
+                ><textarea id="b-said" name="said" rows="3" maxlength="400"></textarea>
               </div>
+              <div class="book-acts">
+                <button class="slate-button" type="button" data-next>
+                  <span>Carry on</span>
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="step" data-step="who" hidden>
+              <legend class="sub" tabindex="-1">Where is it, and who are you?</legend>
+              <div class="now" hidden>
+                <p>Water does not wait for a form. Calling is fastest.</p>
+                <a class="slate-button red" href="tel:+18605550142"
+                  ><span>Call (860) 555-0142</span></a
+                >
+                <p>Or leave your number and we call you within 15 minutes, day or night.</p>
+              </div>
+              <ul class="chips" aria-label="Your answers so far"></ul>
               <div class="field">
                 <label for="b-name">Your name</label
                 ><input id="b-name" name="name" autocomplete="name" />
@@ -37,32 +68,50 @@
                 ><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
                 <p class="oops" id="e-phone"></p>
               </div>
+              <div class="field">
+                <label for="b-town">Street and town</label
+                ><input id="b-town" name="town" autocomplete="street-address" />
+                <p class="oops" id="e-town"></p>
+              </div>
+              <fieldset class="prefer">
+                <legend class="legend">Best way to reach you</legend>
+                <div class="picks two-up">
+                  <label
+                    ><input type="radio" name="prefers" value="Text" checked /><span
+                      >Text me</span
+                    ></label
+                  ><label
+                    ><input type="radio" name="prefers" value="Call" /><span>Call me</span></label
+                  >
+                </div>
+              </fieldset>
               <div class="book-acts">
-                <button class="slate-button" type="submit"><span>Choose a day</span></button
-                ><button class="line-link" type="button" data-back>Back</button>
+                <button class="slate-button" type="submit"><span>Choose a day</span></button>
               </div>
               <p class="note">
-                This is a concept site. What you type stays in this browser and goes nowhere.
+                By sending this you agree that we may call or text you about this job. Message rates
+                may apply. Reply STOP and the texts end. This is a concept site, so what you type
+                stays in this browser and goes nowhere.
               </p>
             </fieldset>
-            <fieldset class="step" data-step="3" hidden>
+            <fieldset class="step" data-step="day" hidden>
               <legend class="sub" tabindex="-1">When suits you?</legend>
               <div class="days-grid"></div>
-              <div class="book-acts">
-                <button class="line-link" type="button" data-back>Back</button>
-              </div>
             </fieldset>
+            <button class="line-link book-back" type="button">Back</button>
           </form>
           <div class="booked" hidden>
-            <h2 class="mid" tabindex="-1">See you <span class="booked-when"></span></h2>
-            <p>
-              We need about 40 minutes and you do not have to be home. You will get photos the same
-              day.
-            </p>
+            <h2 class="mid" tabindex="-1"></h2>
+            <ol class="rows booked-next"></ol>
             <p class="answer-acts">
-              <a class="slate-button" href="../desk/"
-                ><span>See it arrive on the lead board</span></a
-              ><button class="line-link" type="button" data-again>Book another</button>
+              <a class="slate-button booked-cal" download="roof-check.ics" hidden
+                ><span>Add it to my calendar</span></a
+              ><a class="line-link" href="../report/">See the report you will get</a>
+            </p>
+            <p class="owner">
+              You own a roofing company?
+              <a href="../desk/">See this booking arrive on the lead board</a>.
+              <button class="line-link" type="button" data-again>Book another</button>
             </p>
           </div>
         </div>

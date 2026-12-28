@@ -211,6 +211,12 @@ button {
   padding-inline: 1.15rem;
   font-size: 0.97rem;
 }
+.slate-button.red {
+  background: var(--chalk);
+}
+.slate-button.red::before {
+  background: var(--ink);
+}
 .slate-button.light {
   background: var(--white);
   color: var(--ink);
@@ -431,7 +437,7 @@ button {
     inset: auto 0 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1fr 2.3fr;
     background: var(--ink);
     color: var(--white);
     padding-bottom: env(safe-area-inset-bottom);
@@ -449,7 +455,11 @@ button {
     font-weight: 560;
   }
   .reach a + a {
+    border-left: 1px solid #ffffff2b;
+  }
+  .reach a:last-child {
     background: var(--chalk);
+    border: 0;
   }
 }
 
@@ -543,12 +553,32 @@ chalk-line.drawn::before {
   color: var(--on-dark);
 }
 @media (max-width: 46rem) {
+  /* The menu already lists every page, so the phone footer keeps only what it does not. */
   .foot-nav {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    padding-top: 1.2rem;
+  }
+  .foot-nav div:not(:last-child) {
+    display: none;
   }
   .foot-in {
     padding-bottom: 5.5rem;
   }
+}
+
+/* Nobody needs asking to book on the page where they are booking, or on the office's own board. */
+[data-at="book"] :is(.foot-line, .foot-act),
+[data-at="desk"] :is(.foot-line, .foot-act) {
+  display: none;
+}
+[data-at="book"] .foot-in,
+[data-at="desk"] .foot-in {
+  padding-top: 2.5rem;
+}
+[data-at="book"] .foot-nav,
+[data-at="desk"] .foot-nav {
+  border: 0;
+  padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -558,4 +588,8 @@ chalk-line.drawn::before {
     transition-duration: 0.01s !important;
     animation-duration: 0.01s !important;
   }
+}
+
+legend.sub {
+  font-weight: 560;
 }
