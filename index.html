@@ -56,19 +56,16 @@
             role="img"
             aria-label="A white New England house with a slate roof, a brick chimney and copper gutters, among autumn trees"
           ></canvas>
+          <p class="stage-lead">New roofs, repairs and storm damage across Alder County.</p>
           <div class="stage-panel">
-            <p class="lead">
-              New roofs, repairs and storm damage across Alder County. That overlap is the whole
-              secret of a dry house.
-            </p>
-            <p class="stage-acts">
+            <p class="lead">New roofs, repairs and storm damage across Alder County.</p>
+            <div class="stage-acts">
               <a class="slate-button" href="./book/"><span>Book a roof check</span></a>
-              <a class="line-link" href="tel:+18605550142">(860) 555-0142</a>
-            </p>
-            <ul class="stage-facts">
-              <li>Free, with photos</li>
-              <li>A price in writing the same day</li>
-            </ul>
+              <ul class="stage-facts">
+                <li>Free, with photos</li>
+                <li>A price in writing the same day</li>
+              </ul>
+            </div>
             <p class="note">Concept website for a company that does not exist.</p>
           </div>
           <div class="stage-rain dark">
@@ -147,6 +144,18 @@
         </div>
       </section>
 
+      <section class="after lap" aria-label="What you get">
+        <p class="lead">
+          That overlap is the whole secret of a dry house. Book a check and we come and look at
+          yours.
+        </p>
+        <ul class="stage-facts">
+          <li>Free, with photos</li>
+          <li>A price in writing the same day</li>
+        </ul>
+        <a class="line-link" href="tel:+18605550142">(860) 555-0142</a>
+        <p class="note">Concept website for a company that does not exist.</p>
+      </section>
       <section class="build lap" id="build" aria-labelledby="build-title">
         <div class="build-in">
           <div class="build-words">
@@ -172,12 +181,21 @@
       <section class="top-of lap dark" id="top" aria-labelledby="top-title">
         <div class="top-head">
           <h2 class="mid" id="top-title">Up here without the ladder</h2>
-          <p>Drag to look around. This is the part of your house you never see.</p>
+          <p>Drag to look around. Tap a ring to look closer.</p>
         </div>
         <div class="top-view">
-          <div class="top-card" aria-live="polite" hidden>
-            <h3 class="sub"></h3>
-            <p></p>
+          <svg class="top-line" aria-hidden="true"><path /></svg>
+          <div class="top-call-out" hidden>
+            <div class="lens">
+              <img class="lens-bad" alt="" /><img class="lens-good" alt="" />
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path pathLength="1" d="M52 3C25 2 4 22 3 49s20 48 47 48 47-20 47-47S77 4 46 5" />
+              </svg>
+            </div>
+            <div class="top-card" aria-live="polite">
+              <h3 class="sub"></h3>
+              <p></p>
+            </div>
           </div>
         </div>
         <div class="top-foot">

@@ -77,6 +77,7 @@ export function startStage() {
   // Scrolling: the view tilts down, the headline sinks away, the storm arrives, the spots light up.
   const title = need(".stage-title", root);
   const panel = need(".stage-panel", root);
+  const lead = need(".stage-lead", root);
   const rainWords = need(".stage-rain", root);
   const spotWords = need(".stage-spots", root);
   const rings = all(".spot", root);
@@ -105,7 +106,8 @@ export function startStage() {
       canvas.style.translate = `0 ${DROP * (1 - up) * 100}%`;
     }
     title.style.transform = `translateY(${-up * 34}vh)`;
-    title.style.opacity = String(1 - smooth(0.08, 0.2, p));
+    title.style.opacity = lead.style.opacity = String(1 - smooth(0.08, 0.2, p));
+    lead.style.transform = title.style.transform;
     panel.style.opacity = String(1 - smooth(0.02, 0.12, p));
     panel.style.transform = `translateY(${smooth(0, 0.14, p) * 60}px)`;
     panel.inert = p > 0.1;

@@ -648,3 +648,24 @@ legend.sub {
 ::view-transition-new(root) {
   animation: page-in 0.5s var(--ease) both;
 }
+/* Going back to an earlier page: it comes down from the ridge instead. */
+@keyframes page-in-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes page-out-down {
+  to {
+    translate: 0 4%;
+    filter: brightness(0.7);
+  }
+}
+[data-turn="back"]::view-transition-old(root) {
+  animation-name: page-out-down;
+}
+[data-turn="back"]::view-transition-new(root) {
+  animation-name: page-in-down;
+}

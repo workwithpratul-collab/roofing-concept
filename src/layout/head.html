@@ -19,6 +19,40 @@
   }
 </style>
 <script>
+  // Pages keep the order of the menu, so going back can look like going back.
+  const pages = [
+    "",
+    "replacement",
+    "repairs",
+    "storm",
+    "materials",
+    "cost",
+    "work",
+    "areas",
+    "about",
+    "book",
+    "report",
+    "desk",
+  ];
+  const place = (path) =>
+    pages.indexOf(
+      path
+        .replace(/index\.html$/, "")
+        .split("/")
+        .at(-2),
+    ) + 1 || 1;
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.from = place(location.pathname);
+    } catch {}
+  });
+  addEventListener("pagereveal", () => {
+    let from = 0;
+    try {
+      from = Number(sessionStorage.from ?? 0);
+    } catch {}
+    document.documentElement.dataset.turn = place(location.pathname) < from ? "back" : "on";
+  });
   // A page change that cannot be animated simply happens; it is not an error.
   for (const n of ["pageswap", "pagereveal"])
     addEventListener(n, (e) => {

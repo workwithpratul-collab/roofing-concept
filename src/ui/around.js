@@ -27,6 +27,8 @@ export class Around {
     this.touched = still;
     /** @type {Pin[]} */
     this.pins = [];
+    /** @type {(()=>void)|null} called after every drawing */
+    this.ondraw = null;
     this.canvas = el("canvas", "around-view");
     this.canvas.tabIndex = 0;
     this.canvas.setAttribute("role", "application");
@@ -164,7 +166,10 @@ export class Around {
       n.node.style.transform = on
         ? `translate(${(sx * w).toFixed(1)}px, ${(sy * h).toFixed(1)}px)`
         : `translate(${w / 2}px, ${h / 2}px)`;
+      // Near the lower edge the name goes above the ring, so it is never cut off.
+      n.node.classList.toggle("high", on && sy * h > h - 92);
     }
+    this.ondraw?.();
   }
   wake() {
     if (this.going) return;

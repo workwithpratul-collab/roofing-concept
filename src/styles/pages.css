@@ -1286,3 +1286,146 @@
   width: min(26rem, 100%);
   animation: pop 0.6s var(--ease);
 }
+
+/* One roof stays still while four materials are laid on it */
+.laid {
+  display: grid;
+  grid-template-columns: 9fr 6fr;
+}
+.lay {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  grid-row: 1 / span 4;
+  background: var(--paper-2);
+}
+.lay canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lay-names {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.8rem;
+  padding: 4rem var(--gut) 1.2rem;
+  background: linear-gradient(transparent, #131c1dd9);
+}
+.lay-names button {
+  position: relative;
+  min-height: 2.75rem;
+  color: #ffffffb8;
+  font-size: 1.2rem;
+  font-weight: 560;
+  font-stretch: 112%;
+  transition: color 0.3s;
+}
+.lay-names button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.3rem;
+  width: 100%;
+  height: 3px;
+  background: #f04a30;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.lay-names button:hover,
+.lay-names [aria-pressed="true"] {
+  color: #fff;
+}
+.lay-names [aria-pressed="true"]::after {
+  transform: none;
+}
+.lay-names button:focus-visible {
+  outline-color: #fff;
+}
+.laid .mat,
+.laid .mat.flip {
+  grid-column: 2;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.laid .mat img {
+  display: none;
+}
+.laid .mat .mat-words,
+.laid .mat.flip .mat-words {
+  padding: 6rem var(--gut) 3rem clamp(1.5rem, 4vw, 4rem);
+}
+/* The lines of the table are drawn when their roof is on. */
+.laid .facts div {
+  border-color: transparent;
+  position: relative;
+}
+.laid .facts div::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+.laid .on .facts div::before {
+  transform: none;
+}
+.laid .facts div:nth-child(2)::before {
+  transition-delay: 0.07s;
+}
+.laid .facts div:nth-child(3)::before {
+  transition-delay: 0.14s;
+}
+.laid .facts div:nth-child(4)::before {
+  transition-delay: 0.21s;
+}
+.laid .facts div:nth-child(5)::before {
+  transition-delay: 0.28s;
+}
+@media (max-width: 60rem) {
+  .laid {
+    display: block;
+  }
+  .lay {
+    height: 44vh;
+    height: 44svh;
+    z-index: 3;
+  }
+  .lay-names {
+    gap: 0 0.7rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 2.4rem var(--gut) 0.2rem;
+  }
+  .lay-names button {
+    font-size: min(0.98rem, 3.95vw);
+    font-stretch: 100%;
+    white-space: nowrap;
+  }
+  .laid .mat,
+  .laid .mat.flip {
+    min-height: 0;
+    display: block;
+  }
+  .laid .mat .mat-words,
+  .laid .mat.flip .mat-words {
+    padding: 1.6rem var(--gut) 3.4rem;
+  }
+}
+@media (max-height: 30rem) and (min-aspect-ratio: 1.3) {
+  .laid {
+    display: grid;
+  }
+  .lay {
+    height: 100svh;
+  }
+}

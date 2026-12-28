@@ -21,14 +21,17 @@ startLeaves(need(".stage-in"), () => !need("#stage").matches(".stormy, .spotting
 
 const root = document.documentElement;
 const curtain = need(".opening");
-curtain.style.setProperty("--panel", `${need(".stage-panel").offsetHeight - 1}px`);
 if (root.classList.contains("seen") || scrollY > 40) {
   curtain.remove();
-  ready.then(() => root.classList.add("shown"));
+  ready.then(() => {
+    root.classList.add("shown");
+    dispatchEvent(new Event("shown"));
+  });
 } else {
   const done = () => {
     removeEventListener("scroll", skip);
     root.classList.add("shown");
+    dispatchEvent(new Event("shown"));
     try {
       sessionStorage.seen = "1";
     } catch {

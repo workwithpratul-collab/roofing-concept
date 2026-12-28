@@ -20,3 +20,7 @@
 - **Every press answers at once:** buttons give, numbers roll, a chalk ring closes round the chosen card, phones that allow it tick. Numbers that change while a slider is held do not roll, because that leaves gaps.
 - **The next page is laid over the last one.** The browser does this itself (`@view-transition` in `src/layout/head.html`). Browsers without it, and people who turn motion off, get a normal page change.
 - **Signing with a finger is for pleasure.** The typed name is what counts.
+- **The enquiry waits for the picture.** On a laptop a small box slides in after the slates have turned over. On a phone only the bar at the bottom comes in, and the rest of the words sit under the picture. Pratul's feedback, 28 December.
+- **One roof on the materials page.** The four pictures share one camera, so each material can be laid over the last one (`src/ui/lay.js`). On a laptop scrolling lays it. On a phone it lays itself when its words arrive. Without JavaScript the four pictures stand beside their words as before.
+- **A close view for each ring** (`public/lens`, eight pictures). One at a time, so the roof stays in view. Green chalk means put right.
+- **Pages know the order of the menu** (`src/layout/head.html`). Later pages come up from the eave, earlier ones come down from the ridge.

@@ -26,7 +26,11 @@ export function startPage() {
     );
     reach.classList.toggle(
       "on",
-      y > innerHeight * 0.6 && y < document.body.scrollHeight - innerHeight * 1.6,
+      // On the home page the bar comes in as soon as the opening is over.
+      (document.body.dataset.hero === undefined
+        ? y > innerHeight * 0.6
+        : document.documentElement.classList.contains("shown")) &&
+        y < document.body.scrollHeight - innerHeight * 1.6,
     );
   };
 
@@ -58,5 +62,6 @@ export function startPage() {
     (e) => e.matches && menu.classList.contains("open") && set(false),
   );
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("shown", onScroll);
   onScroll();
 }

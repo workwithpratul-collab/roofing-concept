@@ -190,12 +190,58 @@ test("the view from the roof turns, and shows the roof before and after", async 
   await top.getByRole("button", { name: "Look right" }).click();
   await top.getByRole("button", { name: "Look left" }).click();
   await page.waitForTimeout(1500);
-  await top.locator(".top-pin", { hasText: "Chimney" }).focus();
-  await page.keyboard.press("Enter");
+  // The chimney may have opened by itself already.
+  const chimney = top.locator(".top-pin", { hasText: "Chimney" });
+  if ((await chimney.getAttribute("aria-expanded")) === "false") {
+    await chimney.focus();
+    await page.keyboard.press("Enter");
+  }
   await expect(top.locator(".top-card h3")).toHaveText("The chimney");
   const found = await top.locator(".top-card p").textContent();
   await top.getByRole("button", { name: "How we leave it" }).click();
   await expect(top.locator(".top-card p")).not.toHaveText(found ?? "");
+});
+
+test("putting the roof right turns the rings green and changes the close view", async ({
+  page,
+}) => {
+  await visit(page, "");
+  const top = page.locator("#top");
+  await top.scrollIntoViewIfNeeded();
+  await expect(top).toHaveClass(/ready/, { timeout: 10000 });
+  await expect(top).toHaveClass(/calling/, { timeout: 10000 });
+  await top.getByRole("button", { name: "How we leave it" }).click();
+  await expect(top).toHaveClass(/fixed/);
+  await expect(top.locator(".lens-good")).toHaveCSS("opacity", "1");
+  await expect(top.locator(".top-pin.on .good").first()).toHaveCSS("stroke-dashoffset", "0px");
+});
+
+test("each material is laid on the same roof and can be picked by name", async ({ page }) => {
+  await visit(page, "materials/");
+  const names = page.getByRole("group", { name: "Materials" });
+  await expect(names.getByRole("button")).toHaveCount(4);
+  // The page moves a little when the letters arrive.
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  await names.getByRole("button", { name: "Cedar shake" }).click();
+  await expect(names.getByRole("button", { name: "Cedar shake" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+    { timeout: 6000 },
+  );
+  await expect(page.locator("#cedar h2")).toBeInViewport();
+});
+
+test("pages know whether they are later or earlier in the menu", async ({ page }) => {
+  await visit(page, "repairs/");
+  const turn = () => page.evaluate(() => document.documentElement.dataset.turn);
+  await page.goto("/cost/");
+  expect(await turn()).toBe("on");
+  await page.goto("/storm/");
+  expect(await turn()).toBe("back");
+  await page.goto("/work/");
+  expect(await turn()).toBe("on");
+  await page.goBack();
+  await expect.poll(turn).toBe("back");
 });
 
 test("the snow can be cleared without a hand on it", async ({ page }) => {
@@ -300,13 +346,13 @@ test("without WebGL the house, the storm and a weak spot still show", async ({ p
   await expect(page.locator(".wind-name")).toHaveText("Gale");
 });
 
-test("words and the button do not wait for the opening, and scrolling skips it", async ({
+test("nothing covers the opening, the way to book arrives after it, and scrolling skips it", async ({
   page,
   isMobile,
 }) => {
   await page.goto("/");
-  if (isMobile)
-    await expect(page.locator(".stage-acts .slate-button")).toBeInViewport({ timeout: 2000 });
+  if (isMobile) await expect(page.locator("[data-reach]")).not.toHaveClass(/\bon\b/);
+  await expect(page.locator(".stage-panel")).not.toBeInViewport();
   await page.evaluate(() => scrollTo(0, 200));
   await expect(page.locator(".opening")).toHaveCount(0, { timeout: 2000 });
   await expect(page.locator("html")).toHaveClass(/shown/);

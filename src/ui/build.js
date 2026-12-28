@@ -92,6 +92,25 @@ export function startBuild(root) {
     const v = { t: 0 };
     let now = 0;
     range.remove();
+    // The picture can be swiped, so it says so: two arrows, a few words and one small push sideways.
+    const pic = el("div", "build-pic");
+    canvas.before(pic);
+    pic.append(canvas);
+    const arrows = [-1, 1].map((by) => {
+      const b = el("button", `build-arrow ${by < 0 ? "left" : "right"}`);
+      b.type = "button";
+      b.setAttribute("aria-label", by < 0 ? "Layer before" : "Next layer");
+      b.addEventListener("click", () => {
+        used();
+        tick();
+        go(now + by);
+      });
+      pic.append(b);
+      return b;
+    });
+    const hint = el("p", "build-hint", "Swipe sideways to lay the next layer");
+    pic.append(hint);
+    const used = () => pic.classList.add("used");
     const acts = el("div", "build-acts");
     const back = el("button", "line-link", "Back");
     const next = el("button", "slate-button");
@@ -125,7 +144,8 @@ export function startBuild(root) {
       });
       const last = now === STEPS.length - 1;
       label.textContent = last ? "Watch it again" : `Next: ${STEPS[now + 1].title.toLowerCase()}`;
-      back.style.visibility = now ? "visible" : "hidden";
+      back.style.visibility = arrows[0].style.visibility = now ? "visible" : "hidden";
+      arrows[1].style.visibility = last ? "hidden" : "visible";
       const goal = STEPS[now].t;
       const far = Math.abs(goal - v.t);
       gsap.to(v, {
@@ -147,8 +167,10 @@ export function startBuild(root) {
     canvas.addEventListener("pointerdown", (e) => ([x0, y0] = [e.clientX, e.clientY]));
     canvas.addEventListener("pointerup", (e) => {
       const dx = e.clientX - x0;
-      if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(e.clientY - y0)) go(now + (dx < 0 ? 1 : -1));
-      else if (Math.abs(dx) < 8 && Math.abs(e.clientY - y0) < 8) go(now + 1);
+      if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(e.clientY - y0)) {
+        used();
+        go(now + (dx < 0 ? 1 : -1));
+      } else if (Math.abs(dx) < 8 && Math.abs(e.clientY - y0) < 8) go(now + 1);
     });
     go(0);
     // The first layer lays itself when the picture comes into view, to show that it moves.
@@ -158,6 +180,7 @@ export function startBuild(root) {
           if (!e.isIntersecting) return;
           seen.disconnect();
           setTimeout(() => now === 0 && go(1), 500);
+          setTimeout(() => pic.classList.add("nudge"), 1900);
         },
         { threshold: 0.7 },
       );
